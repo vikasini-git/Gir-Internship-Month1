@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| 🕘 **Session** | Day 2 |
-| 🌐☁️ **Where** | AWS Management Console → EC2 instance → SSH terminal |
-| 🎯 **Objective** | Launch an EC2 Spot Instance, connect to it using SSH, and practise the Linux commands used to work with files and directories. |
-| 🏁 **You will have** | A Spot Instance launched and verified, a successful SSH connection, and hands-on practice with basic Linux commands. |
+| **Session** | Day 2 |
+| **Where** | AWS Management Console → EC2 instance → SSH terminal |
+| **Objective** | Launch an EC2 Spot Instance, connect to it using SSH, and practise the Linux commands used to work with files and directories. |
+| **You will have** | A Spot Instance launched and verified, a successful SSH connection, and hands-on practice with basic Linux commands. |
 
 ---
 
-## 📋 Before you start
+## Before you start
 
 | Requirement | Check |
 |---|---|
@@ -18,9 +18,9 @@
 | Key pair | You can download and safely store a `.pem` private key. |
 | Basic preparation | Keep a note of the AWS Region and the public IPv4 address shown for your instance. |
 
-> 💡 **A quick note:** EC2 is the AWS service used to create virtual servers in the cloud. We will use an Ubuntu machine so that we can practise Linux commands on a real remote server.
+> **A quick note:** EC2 is the AWS service used to create virtual servers in the cloud. We will use an Ubuntu machine so that we can practise Linux commands on a real remote server.
 
-## 📚 Concepts — what are we creating?
+## Concepts — what are we creating?
 
 | Term | Beginner-friendly meaning |
 |---|---|
@@ -36,35 +36,35 @@
 
 An **On-Demand Instance** is requested at the regular On-Demand price. A **Spot Instance** uses spare AWS capacity and can cost less, which makes it useful for flexible tasks, experiments and workloads that can tolerate interruption.
 
-⚠️ Spot capacity is not guaranteed to remain available. Do not use a Spot Instance for important work that cannot be interrupted unless you have designed for interruption and saved your data safely.
+ Spot capacity is not guaranteed to remain available. Do not use a Spot Instance for important work that cannot be interrupted unless you have designed for interruption and saved your data safely.
 
 ---
 
-## 🛠️ Part A — Create a Spot Instance 🌐 AWS Console
+##  Part A — Create a Spot Instance  
 
 **A1.** Sign in to the AWS Management Console. Search for **EC2** in the search bar and open the EC2 service.
 
-![alt text](image.png)
+<img width="940" height="388" alt="image" src="https://github.com/user-attachments/assets/0322471a-c25b-460f-823e-b7483d0a10b6" />
 
-*The screenshot shows the AWS service search. Select EC2 to open the EC2 dashboard, where instances can be launched and managed.*
+
 
 **A2.** On the EC2 dashboard, select **Launch instance**.
+<img width="940" height="388" alt="image" src="https://github.com/user-attachments/assets/dfca4222-18d3-4dbf-bb02-10db3e01a8ed" />
 
-![Launch instance button](images/image-02.png)
 
-*This opens the instance configuration page. Here we choose the operating system, instance size, login key, network settings and storage.*
+
 
 **A3. Name the instance.** Enter a name that helps you identify it. In this exercise, the name used is `Spot-Instance`.
+<img width="940" height="269" alt="image" src="https://github.com/user-attachments/assets/882ad0d5-e105-48f8-b145-8a0448cf03e2" />
 
-![Instance name](images/image-03.png)
 
 **A4. Choose an AMI.** Under **Application and OS Images (Amazon Machine Image)**, select **Ubuntu**. An AMI is the operating system image from which the virtual machine is created.
+<img width="940" height="485" alt="image" src="https://github.com/user-attachments/assets/89b00c2f-dfba-42ae-a4de-f3d98ae5cbc2" />
 
-![Ubuntu AMI selection](images/image-04.png)
 
 **A5. Choose an instance type.** Select `t3.micro` for this exercise. The instance type determines the virtual CPU and memory available to the server. Check the current pricing and eligibility shown in your own AWS account before launching.
+<img width="940" height="247" alt="image" src="https://github.com/user-attachments/assets/4abf2597-e4ca-4dc6-8ddb-38fb0247af66" />
 
-![Instance type selection](images/image-05.png)
 
 **A6. Create a key pair.** Under **Key pair (login)**, select **Create new key pair**. Use the settings shown below:
 
@@ -72,28 +72,33 @@ An **On-Demand Instance** is requested at the regular On-Demand price. A **Spot 
 2. Select **RSA** as the key-pair type.
 3. Select **`.pem`** as the private-key file format.
 4. Click **Create key pair** and save the downloaded file in a safe location.
+<img width="940" height="162" alt="image" src="https://github.com/user-attachments/assets/f39dee56-8e01-4bd6-af1a-56fd8d9a664c" />
 
-![Create key pair](images/image-06.png)
+<img width="934" height="848" alt="image" src="https://github.com/user-attachments/assets/f28d2cbc-fa6e-4e31-b865-4b1936cb868c" />
 
-![Key pair settings](images/image-07.png)
 
 > 🔐 The `.pem` file is your private key. Keep it private, do not upload it to GitHub, and do not share it. AWS does not let you download the same private key again after creation.
 
 **A7. Configure network settings.** Choose or create a security group and allow **SSH** traffic on port **22** so that you can connect to the Ubuntu machine.
 
-![Network settings and SSH rule](images/image-08.png)
+<img width="940" height="563" alt="image" src="https://github.com/user-attachments/assets/55a3e607-3949-4d74-9610-3bbe4ca9a557" />
+
+
 
 > 🛡️ The screenshot uses SSH access from **Anywhere** (`0.0.0.0/0`). This makes the SSH port reachable from any public IP, so it is less restrictive. For better security, allow only your current public IP address (or a trusted VPN range) whenever possible. Never open ports that are not required.
 
 **A8. Configure storage.** The screenshot shows an 8 GiB root volume. Keep the required storage for your exercise and review the amount before launching. Storage is the disk space available to the instance.
 
-![Storage configuration](images/image-09.png)
+<img width="940" height="284" alt="image" src="https://github.com/user-attachments/assets/c2a5a5b0-b237-4d63-a745-f05b41e5f260" />
+
 
 **A9. Select Spot Instances.** Expand **Advanced details** and find **Purchasing option**. Select **Spot instances**.
 
-![Advanced details](images/image-10.png)
+<img width="894" height="123" alt="image" src="https://github.com/user-attachments/assets/bb181686-5a45-4364-9ec1-179dcf87998f" />
 
-![Select Spot instances](images/image-11.png)
+
+<img width="940" height="363" alt="image" src="https://github.com/user-attachments/assets/b7f675b1-4da5-48a0-9805-94f85ac99289" />
+
 
 Choose the request options shown in the screenshots:
 
@@ -103,31 +108,36 @@ Choose the request options shown in the screenshots:
 
 A **one-time** request is fulfilled once; it is not automatically maintained as a persistent request if capacity is interrupted. With **Terminate**, AWS terminates the instance when the Spot capacity is interrupted.
 
-![Spot request type and maximum price](images/image-12.png)
+<img width="940" height="426" alt="image" src="https://github.com/user-attachments/assets/423cce2e-517e-4118-8414-4255ad115bf7" />
 
-![Interruption behaviour](images/image-13.png)
+
+<img width="940" height="339" alt="image" src="https://github.com/user-attachments/assets/cffd4fa3-1c9e-4056-b0f5-f236a17b7844" />
+
 
 **A10. Review and launch.** Check the summary, confirm that Ubuntu, `t3.micro`, the security group and storage settings are correct, and click **Launch instance**.
 
-![Launch instance summary](images/image-14.png)
+<img width="746" height="800" alt="image" src="https://github.com/user-attachments/assets/4c3d8997-fbfb-4b4e-9a61-d1865fe49ffe" />
+
 
 **A11. Verify the instance.** Open **Instances**. Wait until the instance state is **Running** and the status checks show **3/3 checks passed**. Refresh the page if the latest status is not visible yet.
 
-![Running instance and status checks](images/image-15.png)
+<img width="940" height="449" alt="image" src="https://github.com/user-attachments/assets/10a8f292-3639-4062-ac93-39e3307659a8" />
 
 **A12. Verify the Spot request.** Open **Spot Requests** from the EC2 navigation panel and confirm that the request has been fulfilled.
 
-![Spot request status](images/image-16.png)
+<img width="919" height="186" alt="image" src="https://github.com/user-attachments/assets/89c6d61a-4d26-4080-9998-9cf7578127b2" />
+
 
 ---
 
-## 💻 Part B — Connect to Ubuntu using SSH
+## Part B — Connect to Ubuntu using SSH
 
 SSH (Secure Shell) lets you access and manage a remote computer through a secure terminal connection.
 
 **B1. Copy the public IP address.** Select your running instance and copy its **Public IPv4 address** from the instance details.
 
-![Copy public IPv4 address](images/image-17.png)
+<img width="940" height="244" alt="image" src="https://github.com/user-attachments/assets/4a02b4ca-d3fa-4362-8fb0-f3d0e120bc56" />
+
 
 **B2. Open Git Bash or PowerShell** on your own computer. Move to the folder where the downloaded `.pem` file is stored. For example, if it is in your Internship folder:
 
@@ -153,7 +163,8 @@ ssh -i "ice-water.pem" ubuntu@<PUBLIC_IP_ADDRESS>
 
 **B4. Confirm the first connection.** The first time you connect, SSH may ask whether you trust the host key. Type `yes` and press Enter if the IP address is the instance you intended to access.
 
-![SSH command and first-time confirmation](images/image-18.png)
+<img width="940" height="208" alt="image" src="https://github.com/user-attachments/assets/2b80be21-d58a-44fa-ac50-1f343b0f4dc5" />
+
 
 **B5. Check that you are connected.** Run:
 
@@ -169,7 +180,8 @@ ubuntu
 
 The prompt will look similar to `ubuntu@ip-172-31-xx-xx:~$`. This indicates that commands are now running on the remote Ubuntu server, not on your Windows computer.
 
-![Successful SSH terminal](images/image-19.png)
+<img width="610" height="90" alt="image" src="https://github.com/user-attachments/assets/7344eed0-94c1-4be4-be0e-665df37a02c8" />
+
 
 To leave the remote server and return to your local terminal, run:
 
@@ -177,27 +189,30 @@ To leave the remote server and return to your local terminal, run:
 exit
 ```
 
-![SSH exit](images/image-20.png)
+<img width="814" height="184" alt="image" src="https://github.com/user-attachments/assets/d45935f4-8cea-48ae-a69e-77f55e270d0d" />
+
 
 ---
 
-## 🧹 Part C — Terminate the Spot Instance
+## Part C — Terminate the Spot Instance
 
 After completing the exercise, return to **EC2 → Instances**, select the Spot Instance, choose **Instance state → Terminate instance**, review the confirmation and confirm termination.
 
-![Terminate instance option](images/image-21.png)
+<img width="940" height="235" alt="image" src="https://github.com/user-attachments/assets/1fe96a03-28a4-4d67-b21b-44b78f708c3d" />
 
-![Confirm termination](images/image-22.png)
+
+<img width="940" height="478" alt="image" src="https://github.com/user-attachments/assets/e8eedef6-c3e5-43a3-a46a-6b6406e67cd0" />
+
 
 The instance state should change to **Terminated**.
 
-![Terminated instance](images/image-23.png)
 
-> 💰 **Billing reminder:** Terminating the instance stops compute charges for that instance, but check for any other billable resources you created (for example, unattached EBS volumes or snapshots). Spot pricing and eligibility can vary by Region, instance type and time.
+
+> **Billing reminder:** Terminating the instance stops compute charges for that instance, but check for any other billable resources you created (for example, unattached EBS volumes or snapshots). Spot pricing and eligibility can vary by Region, instance type and time.
 
 ---
 
-## 🐧 Part D — Linux Fundamentals
+##  Part D — Linux Fundamentals
 
 Now that we have connected to an Ubuntu server, let's understand how to work with files and directories. Linux is commonly used for servers, cloud infrastructure and DevOps work, so knowing these commands is an important starting point.
 
@@ -225,7 +240,7 @@ A few directory terms:
 | `.` | The current directory. |
 | `..` | The parent directory (one level up). |
 
-> ⚠️ The **root directory** `/` and the **root user** are different things. The root directory is the top of the filesystem; root is the administrator account with elevated privileges.
+> The **root directory** `/` and the **root user** are different things. The root directory is the top of the filesystem; root is the administrator account with elevated privileges.
 
 ### D2. Navigation commands
 
@@ -337,7 +352,7 @@ rm backup.txt
 ls
 ```
 
-> ⚠️ Linux terminal deletion normally does not move files to a Recycle Bin. Check the filename and path before using `rm`. Avoid running destructive commands with `sudo` unless you understand exactly what they will affect.
+>  Linux terminal deletion normally does not move files to a Recycle Bin. Check the filename and path before using `rm`. Avoid running destructive commands with `sudo` unless you understand exactly what they will affect.
 
 ### D6. Check the current user and use sudo
 
@@ -392,28 +407,10 @@ Press `q` to exit a manual page opened with `man`.
 
 ---
 
-## 🏁 Result
+## Result
 
 A Spot Instance was launched, its running status and Spot request were checked, and an SSH connection to the Ubuntu server was established successfully. The instance was then terminated after the exercise. We also covered the basic Linux commands used to navigate directories, create and manage files, and perform simple administrative tasks.
 
-## 🏋️ Practice tasks
-
-1. Run `pwd` and identify your current directory.
-2. Create a directory named `day2-practice` inside your home directory.
-3. Inside it, create a file named `about.txt` using `touch`.
-4. Add a line of text using `echo`, then display it using `cat`.
-5. Copy the file, rename the copy, and remove the renamed file.
-6. Run `whoami` and check which user is logged in.
-
-## 🎤 Beginner check
-
-- **What is an EC2 instance?** A virtual server running on AWS.
-- **What is a Spot Instance?** An instance that uses spare AWS capacity at a potentially lower price, but can be interrupted.
-- **Why do we use a key pair?** To authenticate securely when connecting to the instance.
-- **What does SSH do?** It provides a secure remote terminal connection.
-- **What is the difference between `/` and `~`?** `/` is the top of the filesystem; `~` is the current user's home directory.
-- **What is the difference between `>` and `>>`?** `>` overwrites or creates a file; `>>` appends to it.
-- **What does `sudo` do?** It runs a command with elevated privileges.
 
 ---
 
