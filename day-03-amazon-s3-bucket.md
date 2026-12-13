@@ -1,8 +1,14 @@
 # Day 3 — Amazon S3: Creating a Bucket
 
-> **Learning goals:** Understand S3 buckets and objects, create a bucket, upload a file, and learn how bucket-level and object-level permissions affect access.
 
-**In this guide:** [S3 overview](#1-what-is-amazon-s3) · [Create a bucket](#2-create-an-s3-bucket) · [Upload an object](#uploading-and-accessing-an-s3-object) · [Understand permissions](#understanding-s3-permissions)
+**Contents**
+
+| Topic | Navigate |
+|---|---|
+| S3 overview | [What is Amazon S3?](#1-what-is-amazon-s3) |
+| Create a bucket | [Create an S3 bucket](#2-create-an-s3-bucket) |
+| Upload an object | [Uploading and accessing an S3 object](#uploading-and-accessing-an-s3-object) |
+| Understand permissions | [Understanding S3 permissions](#understanding-s3-permissions) |
 
 ---
 
@@ -33,13 +39,15 @@ Think of S3 as online storage organised into containers called **buckets**.
 2. Search for **S3**.
 3. Open Amazon S3.
 
-![S3 console](../assets/images/day-03/image_20.png)
+<img width="940" height="366" alt="image" src="https://github.com/user-attachments/assets/2a39bfea-4393-4cf3-b1ed-589f4bbd8fce" />
+
 
 ### Step 2 — Select Create bucket
 
 Choose **Create bucket**.
 
-![Create bucket page](../assets/images/day-03/image_21.png)
+<img width="940" height="495" alt="image" src="https://github.com/user-attachments/assets/850c90ab-8162-4f14-ada5-b1bf3f73eb22" />
+
 
 ### Step 3 — Enter a bucket name and Region
 
@@ -49,7 +57,8 @@ Choose **Create bucket**.
 
 Bucket names must follow AWS naming rules. If the name is already in use, choose another unique name.
 
-![Bucket name and Region](../assets/images/day-03/image_22.png)
+<img width="940" height="391" alt="image" src="https://github.com/user-attachments/assets/597d27df-11a4-49e9-8eb7-ff2d84bf0460" />
+
 
 ### Step 4 — Object Ownership
 
@@ -57,7 +66,8 @@ The original exercise keeps **ACLs disabled (recommended)**.
 
 An **Access Control List (ACL)** is an older S3 mechanism for granting access to buckets and objects. With ACLs disabled, access is managed through policies and other supported permission mechanisms.
 
-![Object ownership settings](../assets/images/day-03/image_23.png)
+<img width="940" height="211" alt="image" src="https://github.com/user-attachments/assets/0c4aad5b-9398-4ea7-a87b-22f281ba74df" />
+
 
 ### Step 5 — Block Public Access
 
@@ -65,7 +75,8 @@ The original exercise initially keeps **Block all public access** enabled.
 
 This is the safer default. It prevents public access settings from making bucket content available to everyone.
 
-![Block public access settings](../assets/images/day-03/image_24.png)
+<img width="940" height="342" alt="image" src="https://github.com/user-attachments/assets/e773e3c0-9829-4b36-aa30-81aface226ee" />
+
 
 ### Step 6 — Bucket Versioning
 
@@ -73,7 +84,7 @@ Choose whether to enable or disable versioning for the exercise.
 
 **Versioning** keeps multiple versions of an object in the same bucket. If a file is overwritten or deleted, earlier versions may be recoverable, subject to the bucket's configuration and permissions.
 
-![Bucket versioning](../assets/images/day-03/image_25.png)
+<img width="940" height="158" alt="image" src="https://github.com/user-attachments/assets/03db4585-e214-4a40-a413-b5cfa3e934d0" />
 
 ### Step 7 — Default encryption
 
@@ -81,13 +92,15 @@ The exercise keeps the default encryption as **SSE-S3**.
 
 SSE-S3 means server-side encryption with Amazon S3-managed keys. S3 automatically encrypts objects at rest using keys managed by S3.
 
-![Default encryption](../assets/images/day-03/image_26.png)
+<img width="940" height="289" alt="image" src="https://github.com/user-attachments/assets/a29e47be-64f3-4154-8078-1f380ff44e0a" />
+
 
 ### Step 8 — Create the bucket
 
 Review the settings and select **Create bucket**.
 
-![Create bucket confirmation](../assets/images/day-03/image_27.png)
+<img width="940" height="220" alt="image" src="https://github.com/user-attachments/assets/3b182f4b-12c6-4e28-9ffd-d5033825ad16" />
+
 
 ---
 
@@ -101,13 +114,15 @@ Review the settings and select **Create bucket**.
 4. Choose a file from your computer.
 5. Select **Upload**.
 
-![S3 upload page](../assets/images/day-03/image_28.png)
+<img width="940" height="412" alt="image" src="https://github.com/user-attachments/assets/ab1247dd-19c3-4cdb-9cd6-f14900ef7a82" />
+
 
 ## 2. Verify the uploaded object
 
 Open the **Objects** tab and confirm that the uploaded file appears in the list.
 
-![Uploaded object](../assets/images/day-03/image_29.png)
+<img width="940" height="291" alt="image" src="https://github.com/user-attachments/assets/4a5b3f69-9665-45ff-9f24-1cf5e2b83b77" />
+
 
 An uploaded file is called an **object** in S3.
 
@@ -115,7 +130,8 @@ An uploaded file is called an **object** in S3.
 
 Open the object and select its **Permissions** tab. Review the access-control information shown there.
 
-![Object permissions tab](../assets/images/day-03/image_30.png)
+<img width="940" height="400" alt="image" src="https://github.com/user-attachments/assets/6dbf2396-f0af-439d-b4c5-a2de811e4ca8" />
+
 
 ---
 
@@ -134,7 +150,11 @@ Bucket-level settings control access at the bucket level. In the original exerci
 5. Change the relevant public-access settings.
 6. Save the changes.
 
-![Bucket public access settings](../assets/images/day-03/image_31.png)
+<img width="940" height="397" alt="image" src="https://github.com/user-attachments/assets/d069f284-4429-4eea-8871-3ffa02666391" />
+
+<img width="940" height="449" alt="image" src="https://github.com/user-attachments/assets/85fda69d-9a95-4ac9-9012-3429a18ab6da" />
+
+
 
 > **Security warning:** Disabling Block Public Access can expose data if a public bucket policy or other public permission is present. Do not do this for real or sensitive data. For learning, use a test bucket containing only a harmless sample file, and restore the protective settings afterwards.
 
@@ -145,7 +165,9 @@ Bucket-level settings control access at the bucket level. In the original exerci
 3. Find and copy the **Object URL**.
 4. Paste it into a browser to test access.
 
-![Object properties and URL](../assets/images/day-03/image_32.png)
+<img width="940" height="382" alt="image" src="https://github.com/user-attachments/assets/7abe5a1a-6a6e-4076-ab85-8f72976b0ef2" />
+
+
 
 ## 3. Understand the Access Denied response
 
@@ -159,7 +181,7 @@ This is an important concept:
 
 In the original exercise, the bucket was configured with ACLs disabled. With ACLs disabled, you cannot use the old object-ACL workflow described in the later screenshots. The recommended modern approach is to manage access using IAM and bucket policies, and to keep public access blocked unless there is a clear, approved reason to make content public.
 
-![Access Denied example](../assets/images/day-03/image_33.png)
+<img width="940" height="301" alt="image" src="https://github.com/user-attachments/assets/d213c913-d3a0-4d78-9bea-dc58edc0c5bb" />
 
 ## 4. About the ACL steps shown in the original exercise
 
@@ -171,16 +193,27 @@ For clarity:
 - AWS recommends keeping ACLs disabled for most modern use cases.
 
 The following screenshots are retained from the original assignment as a record of the ACL demonstration, not as a recommendation to make a bucket public.
+### Grant Permissions at the Object Level
 
-![Original object ownership and ACL demonstration](../assets/images/day-03/image_34.png)
+1. Navigate to the **S3 bucket** and select the required object.
+2. Open the **Permissions** tab.
+3. Under **Access Control List (ACL)**, click **Edit**.
 
-![Original ACL permissions screen](../assets/images/day-03/image_35.png)
+<img width="940" height="454" alt="image" src="https://github.com/user-attachments/assets/94050fbc-efdb-4c55-b0fa-80c42513ab2b" />
 
-![Original object-level ACL screen](../assets/images/day-03/image_36.png)
 
-![Original object URL](../assets/images/day-03/image_37.png)
+<img width="940" height="521" alt="image" src="https://github.com/user-attachments/assets/9254859d-9a4d-4264-a710-a2013abcc267" />
 
-![Original public object result](../assets/images/day-03/image_38.png)
+
+<img width="940" height="361" alt="image" src="https://github.com/user-attachments/assets/f2de965c-520a-4df7-91fb-e16a30b6fe4e" />
+
+
+<img width="940" height="470" alt="image" src="https://github.com/user-attachments/assets/328d129c-89e0-4fcf-ba2d-4e530159feb8" />
+
+
+<img width="648" height="459" alt="image" src="https://github.com/user-attachments/assets/8c914bab-3f26-481c-8885-afd510d28c24" />
+
+
 
 **Result:** An S3 bucket was created and a file was uploaded. The exercise also demonstrated how access settings affect whether an object can be opened through its Object URL.
 
