@@ -33,7 +33,6 @@
 | Objective | View commit history, then create two feature branches and commit one file on each |
 | Expected outcome | A repository with `main`, `feature-about` and `feature-contact` branches, each holding its own commit |
 
-> **Important — Screenshots:** Take each screenshot from **your own** Git Bash window and save it with the file name shown in the placeholder.
 
 > **Important — `main` vs `master`:** This guide uses `main`. If `git status` on Day 5 showed `On branch master`, replace `main` with `master` in every command that mentions it. Check your branch name any time with `git branch --show-current`.
 
@@ -81,14 +80,7 @@ git log --oneline
 
 **Expected output:**
 
-```text
-/c/Users/YourName/git-practice
-On branch main
-nothing to commit, working tree clean
-main
-7c8d9e0 Update README with practical description
-3f2a1bc Add README file
-```
+
 
 > **If `git status` shows uncommitted changes:** Commit them with `git add .` followed by `git commit -m "Save pending changes"`, then continue.
 >
@@ -113,19 +105,7 @@ git log
 
 **Expected output** (IDs, name, email and dates will be your own):
 
-```text
-commit 7c8d9e0a1b2c3d4e5f60718293a4b5c6d7e8f901 (HEAD -> main)
-Author: Your Name <your-email@example.com>
-Date:   Mon Dec 14 10:30:00 2026 +0530
 
-    Update README with practical description
-
-commit 3f2a1bc9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3
-Author: Your Name <your-email@example.com>
-Date:   Mon Dec 14 10:20:00 2026 +0530
-
-    Add README file
-```
 
 | Field | Meaning |
 |---|---|
@@ -154,10 +134,6 @@ git log --oneline
 
 **Expected output:**
 
-```text
-7c8d9e0 (HEAD -> main) Update README with practical description
-3f2a1bc Add README file
-```
 
 <img width="970" height="198" alt="image" src="https://github.com/user-attachments/assets/06575c59-77da-4bd4-992a-c25c89130082" />
 
@@ -216,9 +192,6 @@ git branch
 
 **Expected output:**
 
-```text
-* main
-```
 
 - The `*` marks the branch you are currently on.
 - Only `main` exists so far because we have not created any other branch.
@@ -246,10 +219,6 @@ git branch
 
 **Expected output:**
 
-```text
-  feature-about
-* main
-```
 
 > **Important:** Creating a branch does **not** move you onto it. The `*` is still next to `main`, so you are still working on `main`.
 
@@ -278,11 +247,6 @@ git branch
 
 **Expected output:**
 
-```text
-Switched to branch 'feature-about'
-* feature-about
-  main
-```
 
 > **Older Git versions:** If `git switch` says it is not a command, use `git checkout feature-about` instead. It does the same job.
 
@@ -313,16 +277,6 @@ git status
 
 **Expected output:**
 
-```text
-<h1>About Us</h1>
-<p>We are B.Tech students learning Git and DevOps.</p>
-On branch feature-about
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        about.html
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
 
 Notice `On branch feature-about` at the top. Always read this line before you commit so you know where your commit will go.
 
@@ -350,15 +304,6 @@ git log --oneline
 
 **Expected output** (IDs will differ):
 
-```text
-[feature-about 9f8e7d6] Add about page
- 1 file changed, 2 insertions(+)
- create mode 100644 about.html
-
-9f8e7d6 (HEAD -> feature-about) Add about page
-7c8d9e0 (main) Update README with practical description
-3f2a1bc Add README file
-```
 
 Read the log carefully:
 
@@ -386,12 +331,6 @@ git log --oneline
 
 **Expected output:**
 
-```text
-Switched to branch 'main'
-README.md
-7c8d9e0 (HEAD -> main) Update README with practical description
-3f2a1bc Add README file
-```
 
 **What just happened?**
 
@@ -407,10 +346,6 @@ ls
 
 **Expected output:**
 
-```text
-Switched to branch 'feature-about'
-README.md  about.html
-```
 
 The file is back. Your work is safe inside the `feature-about` branch.
 
@@ -449,12 +384,6 @@ git branch
 
 **Expected output:**
 
-```text
-Switched to a new branch 'feature-contact'
-  feature-about
-* feature-contact
-  main
-```
 
 This is the shortcut you will use most often. It is equal to running `git branch feature-contact` and `git switch feature-contact` one after another.
 
@@ -482,12 +411,6 @@ ls
 
 **Expected output:**
 
-```text
-[feature-contact a1b2c3d] Add contact page
- 1 file changed, 2 insertions(+)
- create mode 100644 contact.html
-README.md  contact.html
-```
 
 Notice that `about.html` is **not** listed. This branch started from `main`, so it does not contain the about page. Each branch has its own work.
 
@@ -503,14 +426,6 @@ git log --oneline --graph --decorate --all
 ```
 
 **Expected output** (IDs will differ):
-
-```text
-* a1b2c3d (HEAD -> feature-contact) Add contact page
-| * 9f8e7d6 (feature-about) Add about page
-|/
-* 7c8d9e0 (main) Update README with practical description
-* 3f2a1bc Add README file
-```
 
 **How to read the graph:**
 
@@ -537,12 +452,6 @@ git branch
 ```
 
 **Expected output:**
-
-```text
-  feature-about
-* feature-contact
-  main
-```
 
 <img width="845" height="260" alt="image" src="https://github.com/user-attachments/assets/1540d64b-5d45-467f-bdc7-b8e8ce703282" />
 
