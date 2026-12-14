@@ -337,11 +337,15 @@ We will create two route tables:
 
 1. In the VPC dashboard, select **Route Tables**.
 2. Click **Create route table**.
+
+   <img width="1912" height="517" alt="image" src="https://github.com/user-attachments/assets/97a02950-e6e8-4ab0-bcdd-20675bf15445" />
+
 3. Enter the name: `my-public-rt`.
 4. Select `my-vpc`.
 5. Click **Create route table**.
 
-![Create public route table](../assets/images/day-04/image_15.png)
+<img width="1896" height="682" alt="image" src="https://github.com/user-attachments/assets/ff080c79-b198-4ba6-a4fa-a7df148716f9" />
+
 
 ### Step 2 — Create the private route table
 
@@ -352,20 +356,25 @@ Repeat the process:
 3. Select `my-vpc`.
 4. Click **Create route table**.
 
-![Create private route table](../assets/images/day-04/image_16.png)
+<img width="1875" height="627" alt="image" src="https://github.com/user-attachments/assets/1dd0116b-7aa3-44cf-81ec-7711fa67686e" />
+
 
 ### Step 3 — Add an Internet Gateway route to the public route table
 
 1. Select `my-public-rt`.
 2. Open the **Routes** tab.
 3. Click **Edit routes**.
+
+<img width="1582" height="597" alt="image" src="https://github.com/user-attachments/assets/15a936bb-7f01-4d5f-b205-abf793e050e4" />
+  
 4. Click **Add route**.
 5. Enter the destination: `0.0.0.0/0`.
 6. Under **Target**, select **Internet Gateway**.
 7. Choose `my-internet-gateway`.
 8. Click **Save changes**.
 
-![Add default route](../assets/images/day-04/image_17.png)
+<img width="1902" height="625" alt="image" src="https://github.com/user-attachments/assets/1cd502b0-93de-4645-936a-cdd26c146d08" />
+
 
 ### What does `0.0.0.0/0` mean?
 
@@ -373,27 +382,34 @@ Repeat the process:
 
 The VPC's local route remains in the route table, allowing communication within the VPC.
 
-![Public route table routes](../assets/images/day-04/image_18.png)
 
 ### Step 4 — Associate the public subnets with the public route table
 
 1. Keep `my-public-rt` selected.
 2. Open **Subnet associations**.
 3. Under **Explicit subnet associations**, click **Edit subnet associations**.
+
+<img width="1607" height="590" alt="image" src="https://github.com/user-attachments/assets/c554a916-6ddf-41cb-8a09-4289ca9be59f" />
+
 4. Select `public-subnet-1` and `public-subnet-2`.
 5. Click **Save associations**.
 
-![Associate public subnets](../assets/images/day-04/image_19.png)
+<img width="1911" height="602" alt="image" src="https://github.com/user-attachments/assets/4872d8c5-53de-4c09-9bc9-7d593f9930e6" />
+
 
 ### Step 5 — Associate the private subnets with the private route table
 
 1. Select `my-private-rt`.
 2. Open **Subnet associations**.
 3. Click **Edit subnet associations**.
+
+<img width="1590" height="610" alt="image" src="https://github.com/user-attachments/assets/2ba5a258-7de7-4e76-8587-9dd117395c4a" />
+
 4. Select `private-subnet-1` and `private-subnet-2`.
 5. Click **Save associations**.
 
-![Associate private subnets](../assets/images/day-04/image_20.png)
+<img width="1887" height="687" alt="image" src="https://github.com/user-attachments/assets/c25db40e-5d5b-473f-af39-893093f59fc5" />
+
 
 > **Private subnet note:** The private route table should have the VPC's local route, but no `0.0.0.0/0` route to the Internet Gateway. This keeps the private subnets from having direct internet routing. If private resources later need outbound internet access, a NAT Gateway or another appropriate egress design can be added.
 
@@ -403,8 +419,6 @@ The VPC's local route remains in the route table, allowing communication within 
 |---|---|---|
 | `my-public-rt` | `public-subnet-1`, `public-subnet-2` | `0.0.0.0/0` → Internet Gateway |
 | `my-private-rt` | `private-subnet-1`, `private-subnet-2` | Local VPC route only |
-
-![Route table associations overview](../assets/images/day-04/image_21.png)
 
 **Result:** The public subnets use a route table that sends internet-bound IPv4 traffic to the Internet Gateway. The private subnets use a route table without a direct Internet Gateway route.
 
@@ -421,7 +435,8 @@ We will launch an EC2 instance in one of the public subnets and test whether it 
 3. Open the EC2 service.
 4. Click **Launch instance**.
 
-![Open EC2 launch page](../assets/images/day-04/image_22.png)
+<img width="850" height="720" alt="image" src="https://github.com/user-attachments/assets/f8ad4275-59dc-42af-becb-4cdafd9505f2" />
+
 
 ### Step 2 — Configure the instance
 
@@ -431,7 +446,8 @@ We will launch an EC2 instance in one of the public subnets and test whether it 
 4. Select an existing key pair or create a new key pair and download it safely.
 5. Under **Network settings**, click **Edit**.
 
-![EC2 network settings](../assets/images/day-04/image_23.png)
+<img width="1265" height="647" alt="image" src="https://github.com/user-attachments/assets/02739f77-29fe-4240-84f2-8a6ff03366bf" />
+
 
 ### Step 3 — Select the VPC and public subnet
 
@@ -441,7 +457,14 @@ Under **Network settings**:
 - **Subnet:** Select `public-subnet-1` or `public-subnet-2`.
 - **Auto-assign public IP:** Enable it.
 
-![Select VPC and public subnet](../assets/images/day-04/image_24.png)
+<img width="856" height="467" alt="image" src="https://github.com/user-attachments/assets/d9ca79e7-6d2f-4d9b-85b8-1f9a67094ab1" />
+
+<img width="918" height="685" alt="image" src="https://github.com/user-attachments/assets/65eee6a4-0d88-42e2-91ce-4bbe8f269755" />
+
+<img width="855" height="177" alt="image" src="https://github.com/user-attachments/assets/5f7d197b-8217-4872-8723-0123959c0e89" />
+
+
+
 
 ### Step 4 — Configure the security group
 
@@ -455,7 +478,6 @@ For SSH access:
 
 For this outbound connectivity test, retain the default outbound rule that allows outbound traffic, unless your lab has a different required policy.
 
-![Configure security group](../assets/images/day-04/image_25.png)
 
 > **Security reminder:** Avoid `0.0.0.0/0` as the source for SSH in a real environment. Restrict SSH access to your own IP address or use a more secure access method.
 
@@ -465,7 +487,8 @@ Review the configuration and click **Launch instance**.
 
 Wait until the instance is running and its status checks have passed. Open the instance details and copy its **Public IPv4 address**.
 
-![EC2 instance launched](../assets/images/day-04/image_26.png)
+<img width="617" height="652" alt="image" src="https://github.com/user-attachments/assets/ea449e83-8175-4cf3-9ffa-edf5f5845b62" />
+
 
 ### Step 6 — Connect to the instance using Git Bash
 
@@ -491,7 +514,9 @@ ssh -i "your-key.pem" ubuntu@YOUR_PUBLIC_IP
 
 Replace `your-key.pem` with your actual key filename and `YOUR_PUBLIC_IP` with the EC2 instance's public IPv4 address.
 
-![SSH connection to EC2](../assets/images/day-04/image_27.png)
+<img width="995" height="752" alt="image" src="https://github.com/user-attachments/assets/5f0041a8-055e-417e-8cd2-9d297866de19" />
+
+
 
 ### Step 7 — Test internet connectivity
 
@@ -511,7 +536,8 @@ ping -c 4 google.com
 
 A successful test should show replies and packet statistics. The exact response times and packet-loss values may vary.
 
-![Ping test output](../assets/images/day-04/image_28.png)
+<img width="1137" height="349" alt="image" src="https://github.com/user-attachments/assets/3343fce4-a6da-4a94-a52c-4fe3c64e21bb" />
+
 
 > **Troubleshooting:** If the ping test fails, check that the instance is in the intended public subnet, has a public IPv4 address, the subnet is associated with `my-public-rt`, the route `0.0.0.0/0` points to the attached Internet Gateway, and outbound security-group rules allow the traffic. Also check the network ACL and VPC DNS settings. Some destinations or networks may not respond to ICMP, so a failed ping alone does not prove that all internet connectivity is unavailable.
 
