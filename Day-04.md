@@ -1,8 +1,15 @@
 # Day 4 — Amazon VPC & Networking Fundamentals
 
-> **Learning goals:** Understand how devices are identified on a network, learn the basics of IPv4, IPv6 and CIDR, create an Amazon VPC, divide it into public and private subnets, configure an Internet Gateway and route tables, and verify internet connectivity using an EC2 instance.
-
-**In this guide:** [Networking basics](#1-networking-fundamentals) · [IP addresses and CIDR](#2-ip-addressing-and-cidr) · [VPC overview](#3-what-is-an-amazon-vpc) · [Create a VPC](#4-create-the-vpc) · [Internet Gateway](#5-create-and-attach-an-internet-gateway) · [Subnets](#6-create-four-subnets) · [Route tables](#7-create-and-configure-route-tables) · [EC2 connectivity test](#8-test-the-network-using-an-ec2-instance) · [Revision](#quick-revision)
+| S. No. | Main Topics |
+|---:|---|
+| 1 | Networking Fundamentals |
+| 2 | IP Addressing & CIDR |
+| 3 | Amazon VPC |
+| 4 | VPC Creation |
+| 5 | Internet Gateway |
+| 6 | Subnet Creation |
+| 7 | Route Tables |
+| 8 | EC2 Network Testing |
 
 ---
 
@@ -35,9 +42,9 @@ For example, when you open `google.com`:
 4. The destination server responds.
 5. Your browser displays the website.
 
-![Network communication overview](../assets/images/day-04/image_01.png)
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/e25e6e5f-194f-436e-97b3-01853d5a6dec" />
 
-> **Screenshot 1:** Insert a screenshot or diagram showing basic network communication, if provided by the instructor.
+
 
 ## 2. IP addressing and CIDR
 
@@ -133,27 +140,9 @@ Think of a VPC as your own private network space inside AWS.
 
 ### Planned VPC architecture
 
-```text
-                         Internet
-                            |
-                     Internet Gateway
-                            |
-                    Public Route Table
-                       /          \
-              Public Subnet 1   Public Subnet 2
-                  10.0.0.0/26     10.0.0.64/26
-                       \          /
-                         My VPC
-                       10.0.0.0/24
-                       /          \
-              Private Subnet 1  Private Subnet 2
-                 10.0.0.128/26   10.0.0.192/26
-                       \          /
-                    Private Route Table
-                 (no direct internet route)
-```
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/90b67637-ab82-44b4-ab8f-a440233d13f1" />
 
-![VPC architecture](../assets/images/day-04/image_02.png)
+
 
 **Practical configuration**
 
@@ -178,27 +167,36 @@ Think of a VPC as your own private network space inside AWS.
 2. Search for **VPC**.
 3. Open the **VPC** service.
 
-![AWS VPC console](../assets/images/day-04/image_03.png)
+<img width="1442" height="542" alt="image" src="https://github.com/user-attachments/assets/70203f2d-1efc-4fec-9f5d-c1896a794398" />
+
 
 ### Step 2 — Create a VPC
 
 1. Select **Your VPCs** from the left navigation panel.
 2. Click **Create VPC**.
+
+   <img width="880" height="370" alt="image" src="https://github.com/user-attachments/assets/37ed4124-f094-4275-be6e-da5626e35d71" />
+
 3. Under **Resources to create**, select **VPC only**.
 4. Enter the name tag: `my-vpc`.
 5. Under **IPv4 CIDR block**, select **Manual input**.
 6. Enter `10.0.0.0/24`.
+
+  <img width="1285" height="567" alt="image" src="https://github.com/user-attachments/assets/9dcdd610-2156-4281-a475-6eb5504f171c" />
+
 7. Leave the IPv6 CIDR block as **No IPv6 CIDR block** for this exercise.
 8. Keep the tenancy setting at its default.
 9. Click **Create VPC**.
 
-![Create VPC form](../assets/images/day-04/image_04.png)
+<img width="1637" height="652" alt="image" src="https://github.com/user-attachments/assets/dea6f5e8-e8cf-449d-8fbd-664512f8f744" />
+
 
 ### Step 3 — Verify the VPC
 
 After creation, AWS displays a success message. Open **Your VPCs** and confirm that `my-vpc` is listed and its state is **Available**.
 
-![VPC created successfully](../assets/images/day-04/image_05.png)
+<img width="1590" height="451" alt="image" src="https://github.com/user-attachments/assets/a1c47bc4-4796-4556-a99c-b5cec419a06b" />
+
 
 **Result:** The VPC `my-vpc` was created with the IPv4 CIDR block `10.0.0.0/24`.
 
@@ -212,26 +210,35 @@ An **Internet Gateway (IGW)** is a VPC component that enables communication betw
 
 1. In the VPC dashboard, select **Internet Gateways**.
 2. Click **Create internet gateway**.
+
+   <img width="1912" height="515" alt="image" src="https://github.com/user-attachments/assets/d18ebb36-25fb-4099-9005-4a91fdd2a3c1" />
+
 3. Enter the name tag: `my-internet-gateway`.
 4. Click **Create internet gateway**.
 
-![Create Internet Gateway](../assets/images/day-04/image_06.png)
+<img width="1886" height="637" alt="image" src="https://github.com/user-attachments/assets/dde73ed9-2957-4f37-b7c3-7993ca39aea2" />
+
 
 ### Step 2 — Attach the Internet Gateway to the VPC
 
 1. Select `my-internet-gateway`.
 2. Open **Actions**.
 3. Select **Attach to a VPC**.
+
+<img width="1561" height="447" alt="image" src="https://github.com/user-attachments/assets/d142dca2-93db-4d99-b340-5b11b3409d65" />
+ 
 4. Choose `my-vpc`.
 5. Click **Attach internet gateway**.
 
-![Attach Internet Gateway](../assets/images/day-04/image_07.png)
+<img width="1890" height="486" alt="image" src="https://github.com/user-attachments/assets/2dfc800d-c4ff-4ef0-b635-b810e32b9f2a" />
+
 
 ### Step 3 — Verify the attachment
 
 Confirm that the Internet Gateway is attached to `my-vpc`. Its state should show **Attached**.
 
-![Internet Gateway attached](../assets/images/day-04/image_08.png)
+<img width="1525" height="342" alt="image" src="https://github.com/user-attachments/assets/44b05066-9d3d-49bf-991c-5452531476da" />
+
 
 **Result:** The Internet Gateway was created and attached to `my-vpc`.
 
@@ -251,7 +258,11 @@ For this practical, create two public subnets and two private subnets. Choose Av
 2. Click **Create subnet**.
 3. Under **VPC ID**, select `my-vpc`.
 
-![Create subnet page](../assets/images/day-04/image_09.png)
+   <img width="1877" height="437" alt="image" src="https://github.com/user-attachments/assets/c0f41196-71aa-4d48-aa43-b00efa79f85a" />
+
+
+<img width="1907" height="540" alt="image" src="https://github.com/user-attachments/assets/12fb4751-88f0-4ede-8464-2020259fac4d" />
+
 
 ### Step 2 — Create public subnet 1
 
@@ -261,7 +272,8 @@ For this practical, create two public subnets and two private subnets. Choose Av
 4. Enter the IPv4 subnet CIDR block: `10.0.0.0/26`.
 5. Click **Create subnet**.
 
-![Public subnet 1 configuration](../assets/images/day-04/image_10.png)
+<img width="1322" height="567" alt="image" src="https://github.com/user-attachments/assets/6c6bb179-3564-4494-b008-08d77680c356" />
+
 
 ### Step 3 — Create public subnet 2
 
@@ -272,7 +284,8 @@ Repeat the process with these values:
 - **Availability Zone:** Choose a different AZ from public subnet 1, if available.
 - **IPv4 subnet CIDR block:** `10.0.0.64/26`
 
-![Public subnet 2 configuration](../assets/images/day-04/image_11.png)
+<img width="1333" height="543" alt="image" src="https://github.com/user-attachments/assets/0cfbd121-e342-434e-b8f7-d4d1feff214e" />
+
 
 ### Step 4 — Create private subnet 1
 
@@ -283,7 +296,8 @@ Repeat the process with:
 - **Availability Zone:** Choose an available AZ.
 - **IPv4 subnet CIDR block:** `10.0.0.128/26`
 
-![Private subnet 1 configuration](../assets/images/day-04/image_12.png)
+<img width="1300" height="528" alt="image" src="https://github.com/user-attachments/assets/db0d2d8a-6253-4b6d-bfcd-01717905756e" />
+
 
 ### Step 5 — Create private subnet 2
 
@@ -294,13 +308,15 @@ Repeat the process with:
 - **Availability Zone:** Choose a different AZ from private subnet 1, if available.
 - **IPv4 subnet CIDR block:** `10.0.0.192/26`
 
-![Private subnet 2 configuration](../assets/images/day-04/image_13.png)
+<img width="1332" height="475" alt="image" src="https://github.com/user-attachments/assets/761b99f2-fddd-4049-9d17-bf7ee91fe34c" />
+
 
 ### Step 6 — Verify all four subnets
 
 Open **Subnets** and confirm that all four subnets are listed under `my-vpc` with the correct CIDR blocks.
 
-![Four subnets created](../assets/images/day-04/image_14.png)
+<img width="1597" height="565" alt="image" src="https://github.com/user-attachments/assets/7fe96c19-97c5-4938-996b-e741ef1f1dea" />
+
 
 **Result:** Four non-overlapping subnets were created inside the VPC: two intended for public resources and two intended for private resources.
 
@@ -532,71 +548,11 @@ This closes the remote SSH session and returns you to your local terminal.
 | Security group | Stateful virtual firewall associated with network interfaces/resources |
 | `ping` | Uses ICMP to test reachability |
 
-## Quick revision
 
-### Common questions
-
-**1. What is a VPC?**
-
-A VPC is a logically isolated virtual network in AWS where we can launch resources and control IP addressing, subnets and routing.
-
-**2. What is CIDR?**
-
-CIDR stands for Classless Inter-Domain Routing. It represents an IP address range using a prefix length, such as `10.0.0.0/24`.
-
-**3. What is the difference between IPv4 and IPv6?**
-
-IPv4 uses 32-bit addresses, while IPv6 uses 128-bit addresses.
-
-**4. What is a subnet?**
-
-A subnet is a smaller IP network range created inside a VPC. Each subnet belongs to one Availability Zone.
-
-**5. What makes a subnet public?**
-
-A subnet is public when its associated route table has a route to an Internet Gateway. A resource also needs suitable public addressing and security rules to communicate directly with the internet.
-
-**6. What is an Internet Gateway?**
-
-An Internet Gateway is a VPC component that enables communication between the VPC and the internet when the required routes and resource configuration are in place.
-
-**7. What is a route table?**
-
-A route table contains rules that determine where network traffic is directed.
-
-**8. What does `0.0.0.0/0` represent?**
-
-It is the IPv4 default route and matches all IPv4 destinations not matched by a more specific route.
-
-**9. Can a private subnet access the internet?**
-
-Not directly through an Internet Gateway. Outbound access can be provided using a NAT Gateway or another suitable network design.
-
-**10. What does `ping -c 4 google.com` do?**
-
-It sends four ICMP Echo requests to the destination resolved from `google.com` and displays the results.
 
 ---
 
-## Completion checklist
 
-- [ ] Opened the Amazon VPC service.
-- [ ] Created `my-vpc` with CIDR `10.0.0.0/24`.
-- [ ] Created `my-internet-gateway`.
-- [ ] Attached the Internet Gateway to `my-vpc`.
-- [ ] Created two public subnets.
-- [ ] Created two private subnets.
-- [ ] Created `my-public-rt`.
-- [ ] Created `my-private-rt`.
-- [ ] Added `0.0.0.0/0` → Internet Gateway to the public route table.
-- [ ] Associated both public subnets with the public route table.
-- [ ] Associated both private subnets with the private route table.
-- [ ] Launched an EC2 instance in a public subnet.
-- [ ] Enabled auto-assign public IPv4 for the test instance.
-- [ ] Configured SSH access securely.
-- [ ] Connected to the EC2 instance using Git Bash.
-- [ ] Ran `ping -c 4 google.com`.
-- [ ] Exited the SSH session.
 
 ## Lab cleanup and cost reminder
 
@@ -611,4 +567,3 @@ When the practical is complete:
 
 ---
 
-**End of Day 4 — Amazon VPC & Networking Fundamentals.**
