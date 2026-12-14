@@ -1,12 +1,23 @@
 # Day 5 — Git Fundamentals: Setup, Repository and Commits
 
-> **Learning goals:** Understand what version control and Git are, configure Git on Windows, create a project folder, initialize a Git repository, understand the four areas of Git, track files with `git add`, and save snapshots of your work with `git commit`.
+**Contents**
 
-**In this guide:** [Overview](#1-practical-overview) · [Objectives](#2-learning-objectives) · [What is Git?](#3-what-is-version-control-and-git) · [Prerequisites](#4-prerequisites) · [Configuration](#5-git-configuration) · [Project folder](#6-create-a-project-directory) · [git init](#7-initialize-a-repository) · [Architecture](#8-understand-git-architecture) · [File tracking](#9-file-tracking) · [Commit](#10-commit-changes) · [Revision](#quick-revision)
-
+| S. No. | Topic |
+|:---:|---|
+| 1 | Practical Overview |
+| 2 | Learning Objectives |
+| 3 | What is Version Control and Git? |
+| 4 | Prerequisites |
+| 5 | Git Configuration |
+| 6 | Create a Project Directory |
+| 7 | Initialize a Repository |
+| 8 | Understand Git Architecture |
+| 9 | File Tracking |
+| 10 | Commit Changes |
+| 11 | Quick Revision |
 ---
 
-# Day 5 — Git Fundamentals (Part 1)
+# Git Fundamentals (Part 1)
 
 ## 1. Practical overview
 
@@ -21,7 +32,6 @@
 | Objective | Create a local Git repository and save two commits with meaningful messages |
 | Expected outcome | A repository containing a `README.md` file with two commits, and a clean `git status` |
 
-> **Important — Screenshots:** Every step has a screenshot slot. Take a screenshot of **your own** Git Bash window after running the commands and save it using the file name shown in the placeholder. Do not use someone else's screenshot.
 
 > **Important — `main` vs `master`:** Older versions of Git name the first branch `master`; newer setups use `main`. In Step 5.4 we set the default to `main`. Wherever this guide shows `main`, use the branch name that **your** `git status` shows.
 
@@ -121,10 +131,7 @@ git --version
 ```text
 git version 2.47.1.windows.1
 ```
-
-![Screenshot 1 – Git Version](../assets/images/day-05/day5-01-git-version.png)
-
-> **Screenshot 1:** Git Bash showing the output of `git --version`.
+<img width="477" height="152" alt="image" src="https://github.com/user-attachments/assets/8aeb3ee1-c730-4531-bcde-110d089b4620" />
 
 ### Step 5.2 — Set your name and email
 
@@ -146,9 +153,8 @@ Replace `Your Name` and `your-email@example.com` with your real name and the ema
 
 **Expected behavior:** Git prints nothing when the command succeeds. No message means no error.
 
-![Screenshot 2 – Set Name and Email](../assets/images/day-05/day5-02-config-name-email.png)
+<img width="866" height="247" alt="image" src="https://github.com/user-attachments/assets/bfa55585-9df2-408b-9966-70a0bfa398fa" />
 
-> **Screenshot 2:** Git Bash showing both `git config` commands (the terminal will show no output after them).
 
 ### Step 5.3 — Understand configuration levels
 
@@ -175,9 +181,8 @@ git config --global init.defaultBranch main
 
 > **Note:** If you skip this step, an older Git may create a branch called `master`. Both names work exactly the same way. Just use whichever name appears in your own repository.
 
-![Screenshot 3 – Default Branch](../assets/images/day-05/day5-03-config-default-branch.png)
+<img width="635" height="175" alt="image" src="https://github.com/user-attachments/assets/0c5bb587-d98a-4860-bed7-a75a494d3af6" />
 
-> **Screenshot 3:** Git Bash showing the `init.defaultBranch` command.
 
 ### Step 5.5 — View your configuration
 
@@ -200,9 +205,8 @@ user.email=your-email@example.com
 init.defaultbranch=main
 ```
 
-![Screenshot 4 – Git Config List](../assets/images/day-05/day5-04-config-list.png)
+<img width="532" height="197" alt="image" src="https://github.com/user-attachments/assets/c6b75d6f-250e-431f-b378-c1767b4fbc96" />
 
-> **Screenshot 4:** Git Bash showing the output of `git config --global --list` with your name and email visible.
 
 **Result:** Git is configured with your identity and default branch name.
 
@@ -238,9 +242,11 @@ pwd
 
 > **Tip:** Do not create this folder inside another Git repository or inside a folder you have already used with `git init`. A repository inside a repository causes confusion.
 
-![Screenshot 5 – Create Project Directory](../assets/images/day-05/day5-05-mkdir-cd-pwd.png)
+<img width="615" height="267" alt="image" src="https://github.com/user-attachments/assets/39b944e3-36a5-4397-8311-9be8169e5fc6" />
 
-> **Screenshot 5:** Git Bash showing `mkdir`, `cd` and the `pwd` output.
+
+<img width="472" height="133" alt="image" src="https://github.com/user-attachments/assets/8b29d23b-30eb-4bd3-b662-3803f8b896eb" />
+
 
 **Result:** The empty folder `git-practice` exists and you are inside it.
 
@@ -264,9 +270,9 @@ fatal: not a git repository (or any of the parent directories): .git
 
 This message is correct. Git is telling us that nobody has asked it to track this folder yet.
 
-![Screenshot 6 – Not a Repository](../assets/images/day-05/day5-06-not-a-repository.png)
+<img width="843" height="141" alt="image" src="https://github.com/user-attachments/assets/38848c98-f4de-4d03-8e68-c2b6cd8949c3" />
 
-> **Screenshot 6:** Git Bash showing the `fatal: not a git repository` message.
+
 
 ### Step 7.2 — Initialize the repository
 
@@ -286,9 +292,8 @@ git init
 Initialized empty Git repository in C:/Users/YourName/git-practice/.git/
 ```
 
-![Screenshot 7 – Git Init](../assets/images/day-05/day5-07-git-init.png)
+<img width="907" height="160" alt="image" src="https://github.com/user-attachments/assets/d2f5abd4-ca7e-41d6-afa2-4586aeb97c6b" />
 
-> **Screenshot 7:** Git Bash showing the output of `git init`.
 
 ### Step 7.3 — Check the repository status
 
@@ -316,9 +321,8 @@ Look at the first line. It says `On branch main` (or `On branch master`). **Reme
 
 > **Tip:** You can also check your current branch at any time with `git branch --show-current`.
 
-![Screenshot 8 – Status After Init](../assets/images/day-05/day5-08-status-after-init.png)
+<img width="841" height="233" alt="image" src="https://github.com/user-attachments/assets/e5435a5b-f8ae-4b26-8cdc-2907879dff7b" />
 
-> **Screenshot 8:** Git Bash showing `git status` with `On branch main` and `No commits yet`.
 
 ### Step 7.4 — Look inside the `.git` directory
 
@@ -361,9 +365,8 @@ The `.git` folder is the **brain of your repository**. It stores the complete hi
 
 > **Warning:** Never delete or manually edit the `.git` folder. If you delete it, the folder stops being a repository and **all history is lost**. Your files would remain, but without any version history.
 
-![Screenshot 9 – The .git Directory](../assets/images/day-05/day5-09-git-directory.png)
+<img width="785" height="267" alt="image" src="https://github.com/user-attachments/assets/ee373dce-0aae-4217-b048-30dbf29d4047" />
 
-> **Screenshot 9:** Git Bash showing `ls -a` and `ls .git`.
 
 **Result:** An empty Git repository was created in `git-practice`.
 
@@ -436,10 +439,8 @@ cat README.md
 # Git Practice
 This repository is created to learn Git fundamentals.
 ```
+<img width="1000" height="312" alt="image" src="https://github.com/user-attachments/assets/3adeebd8-f8f4-45c1-922a-ccc423320d11" />
 
-![Screenshot 10 – Create README](../assets/images/day-05/day5-10-create-readme.png)
-
-> **Screenshot 10:** Git Bash showing the `echo` commands and the output of `cat README.md`.
 
 ### Step 9.2 — Check for untracked files
 
@@ -465,9 +466,8 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 Git sees `README.md` but it is listed as **untracked**: Git knows the file is there, but it is not recording its history yet.
 
-![Screenshot 11 – Untracked File](../assets/images/day-05/day5-11-status-untracked.png)
+<img width="965" height="357" alt="image" src="https://github.com/user-attachments/assets/9effce48-a8bc-42e4-967d-d57369525e22" />
 
-> **Screenshot 11:** Git Bash showing `README.md` under **Untracked files**.
 
 ### Step 9.3 — Stage the file
 
@@ -490,9 +490,8 @@ git add README.md
 > `git add file1 file2` stages several named files.
 > `git add .` stages **all** new and changed files in the current folder.
 
-![Screenshot 12 – Git Add](../assets/images/day-05/day5-12-git-add.png)
+<img width="1246" height="180" alt="image" src="https://github.com/user-attachments/assets/ff24772a-809b-46b0-9312-10eaa9f3e17b" />
 
-> **Screenshot 12:** Git Bash showing `git add README.md`.
 
 ### Step 9.4 — Verify that the file is staged
 
@@ -517,9 +516,8 @@ Changes to be committed:
 
 The file is now under **Changes to be committed**. It is staged and ready for the next commit.
 
-![Screenshot 13 – Staged File](../assets/images/day-05/day5-13-status-staged.png)
+<img width="722" height="292" alt="image" src="https://github.com/user-attachments/assets/d6535b72-96e3-4947-b24d-bc4670e4a5b4" />
 
-> **Screenshot 13:** Git Bash showing `README.md` under **Changes to be committed**.
 
 ### Tracked vs untracked files
 
@@ -585,9 +583,8 @@ git commit -m "Add README file"
 
 > **If you forget `-m`:** Git opens a text editor (usually **vim**) and the terminal looks stuck. To leave without saving, press **Esc**, type `:q!` and press **Enter**. Then repeat the command with `-m`.
 
-![Screenshot 14 – First Commit](../assets/images/day-05/day5-14-first-commit.png)
+<img width="662" height="205" alt="image" src="https://github.com/user-attachments/assets/9cefd813-1db3-4419-aa66-849ce4477429" />
 
-> **Screenshot 14:** Git Bash showing the output of the first `git commit`.
 
 ### Step 10.2 — Check the status after committing
 
@@ -606,9 +603,8 @@ nothing to commit, working tree clean
 
 **Working tree clean** means your working directory matches the last commit. There are no unsaved changes.
 
-![Screenshot 15 – Clean Working Tree](../assets/images/day-05/day5-15-status-clean.png)
+<img width="582" height="163" alt="image" src="https://github.com/user-attachments/assets/d14e92b7-c110-45be-b383-99590ed284ba" />
 
-> **Screenshot 15:** Git Bash showing `nothing to commit, working tree clean`.
 
 ### Step 10.3 — Modify the file
 
@@ -644,9 +640,8 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 This time the file is **modified** (not untracked), because Git already tracks it.
 
-![Screenshot 16 – Modified File](../assets/images/day-05/day5-16-modify-readme.png)
+<img width="994" height="382" alt="image" src="https://github.com/user-attachments/assets/436ec305-0616-475c-8422-efc0bba5c0ea" />
 
-> **Screenshot 16:** Git Bash showing the new line in `README.md` and `modified: README.md` in `git status`.
 
 ### Step 10.4 — See exactly what changed with `git diff`
 
@@ -685,9 +680,8 @@ index 1a2b3c4..5d6e7f8 100644
 
 > **If the terminal seems stuck:** Git Bash shows long output in a viewer called `less`. Press **q** to quit and return to the prompt.
 
-![Screenshot 17 – Git Diff](../assets/images/day-05/day5-17-git-diff.png)
+<img width="1255" height="393" alt="image" src="https://github.com/user-attachments/assets/43d29d71-89ce-4a41-a9c7-c39a901c6549" />
 
-> **Screenshot 17:** Git Bash showing the `git diff` output with the added `+` line.
 
 ### Step 10.5 — Stage the modification
 
@@ -717,9 +711,8 @@ Changes to be committed:
 
 ```
 
-![Screenshot 18 – Stage the Change](../assets/images/day-05/day5-18-add-modified-file.png)
+<img width="1253" height="561" alt="image" src="https://github.com/user-attachments/assets/50ffe4cf-1c70-48d8-83e8-2b5b948ea002" />
 
-> **Screenshot 18:** Git Bash showing `git add`, `git status` and `git diff --staged`.
 
 ### Step 10.6 — Commit the modification
 
@@ -738,9 +731,8 @@ git commit -m "Update README with practical description"
 
 Notice there is no `(root-commit)` this time, because this commit has a parent: the first commit.
 
-![Screenshot 19 – Second Commit](../assets/images/day-05/day5-19-second-commit.png)
+<img width="783" height="180" alt="image" src="https://github.com/user-attachments/assets/8159d084-3025-404c-8206-c0d6cabb8a63" />
 
-> **Screenshot 19:** Git Bash showing the output of the second `git commit`.
 
 ### Step 10.7 — Verify your commits
 
@@ -764,9 +756,8 @@ git log --oneline
 
 > We will study `git log` in detail at the start of Day 6.
 
-![Screenshot 20 – Commit History](../assets/images/day-05/day5-20-git-log-oneline.png)
+<img width="825" height="210" alt="image" src="https://github.com/user-attachments/assets/61337e97-0132-41f5-aede-65c839403e3b" />
 
-> **Screenshot 20:** Git Bash showing both commits in `git log --oneline`.
 
 **Result:** The repository `git-practice` contains `README.md` with two commits, and the working tree is clean.
 
@@ -807,72 +798,6 @@ git log --oneline
 | `git diff --staged` | Show staged changes |
 | `git log --oneline` | Show short commit history |
 
-## Quick revision
-
-### Common questions
-
-**1. What is Git?**
-
-Git is a distributed version control system that records changes to files so you can track history and collaborate.
-
-**2. What is the difference between Git and GitHub?**
-
-Git is the tool on your computer. GitHub is an online service that hosts Git repositories.
-
-**3. What does `git init` do?**
-
-It creates a hidden `.git` folder in the current directory and turns it into a Git repository.
-
-**4. What is the staging area?**
-
-It is a place where you collect the changes you want to include in your next commit.
-
-**5. What is the difference between an untracked and a tracked file?**
-
-An untracked file is new and not yet recorded by Git. A tracked file is already part of Git's records.
-
-**6. What does `git add` do?**
-
-It moves changes from the working directory into the staging area.
-
-**7. What is a commit?**
-
-A commit is a saved snapshot of the staged changes, with a unique ID, author, date and message.
-
-**8. What does `git diff` show?**
-
-It shows the lines that changed in your working directory but are not yet staged.
-
-**9. What does "working tree clean" mean?**
-
-It means there are no uncommitted changes; your files match the latest commit.
-
-**10. Why do we configure `user.name` and `user.email`?**
-
-Git stores them in every commit so people know who made each change.
-
----
-
-## Completion checklist
-
-- [ ] Verified Git with `git --version`.
-- [ ] Set `user.name` and `user.email`.
-- [ ] Set `init.defaultBranch` to `main`.
-- [ ] Viewed settings with `git config --global --list`.
-- [ ] Created the `git-practice` folder with `mkdir` and entered it with `cd`.
-- [ ] Verified the location with `pwd`.
-- [ ] Saw the "not a git repository" message before `git init`.
-- [ ] Ran `git init` and checked `git status`.
-- [ ] Viewed the `.git` folder with `ls -a` and `ls .git`.
-- [ ] Created `README.md` and saw it as **untracked**.
-- [ ] Staged it with `git add` and verified with `git status`.
-- [ ] Made the first commit with `git commit -m`.
-- [ ] Confirmed `working tree clean`.
-- [ ] Modified `README.md` and viewed the change with `git diff`.
-- [ ] Staged the change and viewed it with `git diff --staged`.
-- [ ] Made the second commit.
-- [ ] Viewed the history with `git log --oneline`.
-- [ ] Added all 20 screenshots.
 
 ## Result
 
@@ -880,4 +805,3 @@ A Git repository named `git-practice` was created on Windows using Git Bash. Git
 
 ---
 
-**End of Day 5 — Git Fundamentals (Part 1). Next: Day 6 — Git History and Branching.**
