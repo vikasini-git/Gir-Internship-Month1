@@ -1,5 +1,3 @@
-[Day-07final.md](https://github.com/user-attachments/files/36391412/Day-07final.md)
-[Day-07.md](https://github.com/user-attachments/files/36328793/Day-07.md)
 
 # Day 7 — Git Merging and Merge Conflicts
 
