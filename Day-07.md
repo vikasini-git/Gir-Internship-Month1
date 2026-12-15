@@ -1,3 +1,4 @@
+[Day-07final.md](https://github.com/user-attachments/files/36391412/Day-07final.md)
 [Day-07.md](https://github.com/user-attachments/files/36328793/Day-07.md)
 
 # Day 7 — Git Merging and Merge Conflicts
@@ -233,54 +234,6 @@ git log --oneline --graph --decorate --all
 - The top commit `d4e5f6a` is the **merge commit**. The two lines joining below it show that it has **two parents**.
 - `main` now contains README, about page and contact page.
 
-### Step 6.3 — Inspect the merge commit and its two parents
-
-**Aim:** Prove that the merge commit created by the `ort` strategy has two parents.
-
-```bash
-git log -1 --pretty=format:"Merge commit: %h%nParents: %p%n"
-git show --no-patch --oneline HEAD^1
-git show --no-patch --oneline HEAD^2
-```
-
-| Part | Meaning |
-|---|---|
-| `git log -1` | Shows only the latest commit |
-| `--pretty=format:"..."` | Prints chosen details: `%h` is the short commit ID and `%p` lists the short IDs of the **p**arents |
-| `HEAD^1` | The **first parent**: the branch you were on when you merged (`main`) |
-| `HEAD^2` | The **second parent**: the branch you merged in (`feature-contact`) |
-| `git show --no-patch --oneline` | Shows one line describing that commit, without its file changes |
-
-**Expected output** (IDs will differ):
-
-<img width="928" height="415" alt="image" src="https://github.com/user-attachments/assets/0df5f8fb-5462-46f4-9305-965b73568236" />
-
-
-A normal commit has one parent. This merge commit has **two**, which is what joins the two histories.
-
-
-### Step 6.4 — Find the merge base and understand the `ort` strategy
-
-**Aim:** See the common starting point that Git used to combine the two branches.
-
-```bash
-git merge-base HEAD^1 HEAD^2
-git show --no-patch --oneline $(git merge-base HEAD^1 HEAD^2)
-```
-
-| Part | Meaning |
-|---|---|
-| `git merge-base A B` | Prints the ID of the **most recent commit that both A and B share** (the common ancestor) |
-| `HEAD^1 HEAD^2` | The two parents of the merge commit |
-| `$(...)` | Runs the inner command first and puts its result into the outer command |
-
-**Expected output** (IDs will differ):
-<img width="645" height="242" alt="image" src="https://github.com/user-attachments/assets/bae99c71-648d-44b5-8e6f-5d4a77504e2e" />
-
-
-
-The common ancestor is `Update README with practical description`, the commit from which `feature-about` and `feature-contact` were created on Day 6.
-
 
 #### What is the `ort` merge strategy?
 
@@ -298,41 +251,22 @@ When you ran `git merge feature-contact`, `ort` performed a **three-way merge**:
                MERGE RESULT
 ```
 
-| Step | What Git does |
-|---|---|
-| 1 | Finds the **merge base**, the last commit both branches share |
-| 2 | Compares **base → ours** (what `main` changed) |
-| 3 | Compares **base → theirs** (what `feature-contact` changed) |
-| 4 | Combines both sets of changes automatically where they do not overlap |
-| 5 | Reports a **conflict** where both sides changed the same part differently |
-| 6 | If there is no conflict, creates a **merge commit** with two parents |
 
-This is exactly why the conflict demonstration in Section 8 happens: both branches changed the same line relative to the same base.
+#### Understanding the "ort" strategy
 
-| Strategy | Notes |
-|---|---|
-| `ort` | Default for merging **two** branches in modern Git. Good at handling renamed files and large histories |
-| `recursive` | The previous default. In modern Git, asking for `recursive` actually uses `ort` |
-| `ours` | Records a merge but **keeps only your branch's content** and ignores the other branch's changes completely |
-| `octopus` | Used automatically when merging **more than two** branches at once |
+When Git merges two branches that **both** have new commits, it uses a **merge strategy**. The default strategy in modern Git is called **ort**. That is why you saw `Merge made by the 'ort' strategy.`
 
-> **Do not confuse `-s ours` with `-X ours`.**
-> `-s ours` is a *strategy* that discards everything from the other branch.
-> `-X ours` is an *option* given to `ort` that only prefers your side **when there is a conflict**; non-conflicting changes from both branches are still merged.
+In simple words, `ort` works like this:
 
-You can choose the strategy and its options yourself:
+1. Git finds the commit where the two branches split (their common starting point).
+2. It checks what `main` changed after that point, and what `feature-contact` changed after that point.
+3. If the changes do **not overlap** (different files, or different lines), Git combines them automatically.
+4. Git creates a **merge commit** with two parents. These are the two lines that join in the graph in Step 6.2.
+5. If both branches changed the **same line** differently, Git stops and reports a **conflict**. You will see this in Section 8.
 
-```bash
-git merge -s ort feature-x          # explicitly ask for the ort strategy
-git merge -X ours feature-x         # on conflict, prefer the current branch's version
-git merge -X theirs feature-x       # on conflict, prefer the incoming branch's version
-```
+> **Nothing extra to type.** A normal `git merge` already uses `ort`. The older default was called `recursive` and did the same job.
 
-> **Warning:** `-X ours` and `-X theirs` resolve conflicts **automatically without asking you**. They can silently throw away someone's work. Beginners should resolve conflicts manually, as we do in Section 8.
-
-> **Good to know:** You normally never type `-s ort`, because it is already the default. Seeing `Merge made by the 'ort' strategy.` simply confirms that Git did a normal automatic three-way merge.
-
-### Step 6.5 — Delete the merged branches (cleanup)
+### Step 6.3 — Delete the merged branches (cleanup)
 
 **Aim:** Remove feature branches whose work is now safely in `main`.
 
@@ -348,19 +282,12 @@ git branch
 
 **Expected output:**
 
-```text
-Deleted branch feature-about (was 9f8e7d6).
-Deleted branch feature-contact (was a1b2c3d).
-* main
-```
+<img width="717" height="336" alt="image" src="https://github.com/user-attachments/assets/85f6b5ff-f492-46e1-b204-0bbb8579868e" />
+
 
 > **Is the work lost?** No. The commits are part of `main`'s history now. Only the label (pointer) was removed.
 
 > **Warning:** `git branch -D` (capital D) deletes a branch **even if it is not merged**, which can lose work. Use lowercase `-d` as a habit.
-
-![Screenshot 9 – Delete Merged Branches](../assets/images/day-07/day7-09-delete-merged-branches.png)
-
-> **Screenshot 9:** Git Bash showing both branches deleted and only `main` remaining.
 
 **Result:** Both features are now in `main`: one via fast-forward, one via a merge commit.
 
@@ -401,14 +328,14 @@ T = commit "Add team file" (the common starting point)
 
 Then we merge `branch-A` into `branch-B` and resolve the conflict.
 
-> **Before you begin:** You must be on `main` with a clean working tree. Check with `git branch --show-current` and `git status`.
+> **Before you begin:** You must be on `main` with a clean working tree. Check with `git branch` and `git status`.
 
 ### Step 8.1 — Create a common file on `main`
 
 **Aim:** Create a file both branches will start from.
 
 ```bash
-git switch main
+git checkout main
 echo "Team Project" > team.txt
 echo "Project Lead: To be decided" >> team.txt
 echo "Status: Planning" >> team.txt
@@ -417,24 +344,16 @@ cat team.txt
 
 | Command | Meaning |
 |---|---|
-| `git switch main` | Makes sure we are on `main` |
+| `git checkout main` | Makes sure we are on `main` |
 | `echo "..." > team.txt` | Creates the file with line 1 |
 | `echo "..." >> team.txt` | Appends line 2 and line 3 |
 | `cat team.txt` | Displays the file |
 
 **Expected output:**
 
-```text
-Team Project
-Project Lead: To be decided
-Status: Planning
-```
+<img width="763" height="558" alt="image" src="https://github.com/user-attachments/assets/c376184b-488a-4aa0-9891-ab171bce4aef" />
 
 Line 2 (`Project Lead: To be decided`) is the line both branches will change.
-
-![Screenshot 10 – Create team.txt](../assets/images/day-07/day7-10-create-team-file.png)
-
-> **Screenshot 10:** Git Bash showing the content of `team.txt`.
 
 ### Step 8.2 — Commit the common file
 
@@ -447,44 +366,31 @@ git commit -m "Add team file"
 
 **Expected output:**
 
-```text
-[main b5c6d7e] Add team file
- 1 file changed, 3 insertions(+)
- create mode 100644 team.txt
-```
+<img width="1336" height="347" alt="image" src="https://github.com/user-attachments/assets/f7899e08-e6b7-40ce-9340-e040c09c46d9" />
 
 > **Why commit first?** A branch starts from a **commit**. The file must be committed on `main` before the branches are created, or the branches will not contain it.
-
-![Screenshot 11 – Commit team.txt](../assets/images/day-07/day7-11-commit-team-file.png)
-
-> **Screenshot 11:** Git Bash showing the commit of `team.txt` on `main`.
 
 ### Step 8.3 — Create `branch-A`
 
 **Aim:** Create the first branch from `main`.
 
 ```bash
-git switch -c branch-A
-git branch --show-current
+git checkout -b branch-A
+git branch
 ```
 
 **Expected output:**
 
-```text
-Switched to a new branch 'branch-A'
-branch-A
-```
-
-![Screenshot 12 – Create branch-A](../assets/images/day-07/day7-12-create-branch-a.png)
-
-> **Screenshot 12:** Git Bash showing `Switched to a new branch 'branch-A'`.
+<img width="723" height="281" alt="image" src="https://github.com/user-attachments/assets/8fd54748-5d00-43a6-bad5-2c9dc3598008" />
 
 ### Step 8.4 — Modify line 2 on `branch-A` and commit
 
-**Aim:** Change the project lead line to **Asha**.
+**Aim:** Change the project lead line to **Vikasini**.
 
 ```bash
-sed -i 's/Project Lead: To be decided/Project Lead: Asha/' team.txt
+echo "Team Project" > team.txt
+echo "Project Lead: Asha" >> team.txt
+echo "Status: Planning" >> team.txt
 cat team.txt
 git add team.txt
 git commit -m "Set project lead to Asha"
@@ -492,94 +398,60 @@ git commit -m "Set project lead to Asha"
 
 | Part | Meaning |
 |---|---|
-| `sed -i` | A text tool that edits a file **i**n place |
-| `'s/old/new/'` | **S**ubstitute: replace the `old` text with the `new` text |
+| `echo "Team Project" > team.txt` | `>` **overwrites** the file with the first line |
+| `echo "..." >> team.txt` | `>>` **appends** the next lines. Only line 2 is different from the original |
 | `cat team.txt` | Shows the result |
 | `git add` and `git commit` | Stage and save the change on `branch-A` |
 
-> **Prefer to edit by hand?** You can run `notepad team.txt`, change line 2 to `Project Lead: Asha`, save and close the window. The result must be identical.
+> **Prefer to edit by hand?** You can run `notepad team.txt`, change line 2 to `Project Lead: Asha`, save and close the window. The result must be the same.
 
 **Expected output:**
 
-```text
-Team Project
-Project Lead: Asha
-Status: Planning
-[branch-A c3d4e5f] Set project lead to Asha
- 1 file changed, 1 insertion(+), 1 deletion(-)
-```
-
-![Screenshot 13 – Modify and Commit on branch-A](../assets/images/day-07/day7-13-branch-a-commit.png)
-
-> **Screenshot 13:** Git Bash showing the edited file and the commit on `branch-A`.
+<img width="1385" height="648" alt="image" src="https://github.com/user-attachments/assets/7004d2e7-8ffc-4be1-bc52-407f2ee80f5e" />
 
 ### Step 8.5 — Return to `main`
 
 **Aim:** Go back to the original state so `branch-B` starts from the same point as `branch-A`.
 
 ```bash
-git switch main
+git checkout main
 cat team.txt
 ```
 
 **Expected output:**
 
-```text
-Switched to branch 'main'
-Team Project
-Project Lead: To be decided
-Status: Planning
-```
+<img width="778" height="350" alt="image" src="https://github.com/user-attachments/assets/6e5cb158-4ab5-4094-842b-14c9041a0a71" />
 
 The file shows the **original** line again. This proves the change from `branch-A` is isolated on that branch.
 
-> **Important:** Do not create `branch-B` from `branch-A`. If you did, `branch-B` would already contain Asha's change and there would be no conflict.
+> **Important:** Do not create `branch-B` from `branch-A`. If you did, `branch-B` would already contain Vikasini's change and there would be no conflict.
 
-![Screenshot 14 – Back on main](../assets/images/day-07/day7-14-back-on-main.png)
-
-> **Screenshot 14:** Git Bash showing the original line on `main`.
 
 ### Step 8.6 — Create `branch-B`
 
 **Aim:** Create the second branch from the same commit.
 
 ```bash
-git switch -c branch-B
+git checkout -b branch-B
 git branch
 ```
 
 **Expected output:**
 
-```text
-Switched to a new branch 'branch-B'
-  branch-A
-* branch-B
-  main
-```
+<img width="773" height="302" alt="image" src="https://github.com/user-attachments/assets/495b1348-5dd7-44bc-8c30-aed01d063f86" />
 
-![Screenshot 15 – Create branch-B](../assets/images/day-07/day7-15-create-branch-b.png)
-
-> **Screenshot 15:** Git Bash showing the branch list with `branch-B` selected.
 
 ### Step 8.7 — Modify the same line differently and commit
 
-**Aim:** Change line 2 to **Ravi** on `branch-B`.
+**Aim:** Change line 2 to **Shivani** on `branch-B`.
 
 ```bash
-sed -i 's/Project Lead: To be decided/Project Lead: Ravi/' team.txt
+echo "Team Project" > team.txt
+echo "Project Lead: Shivani" >> team.txt
+echo "Status: Planning" >> team.txt
 cat team.txt
 git add team.txt
 git commit -m "Set project lead to Ravi"
-```
-
-**Expected output:**
-
-```text
-Team Project
-Project Lead: Ravi
-Status: Planning
-[branch-B e6f7a8b] Set project lead to Ravi
- 1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
 Now both branches changed line 2 in different ways:
@@ -590,31 +462,20 @@ Now both branches changed line 2 in different ways:
 | `branch-A` | `Project Lead: Asha` |
 | `branch-B` | `Project Lead: Ravi` |
 
-![Screenshot 16 – Modify and Commit on branch-B](../assets/images/day-07/day7-16-branch-b-commit.png)
+<img width="1395" height="683" alt="image" src="https://github.com/user-attachments/assets/75dd5f3c-89f1-4c20-ba25-0556c102ad82" />
 
-> **Screenshot 16:** Git Bash showing the edited file and the commit on `branch-B`.
 
 ### Step 8.8 — Merge `branch-A` into `branch-B`
 
 **Aim:** Try to combine the two conflicting changes.
 
-You are on `branch-B`. Confirm and merge:
+You are on `branch-B`. Now merge `branch-A` into it:
 
 ```bash
-git branch --show-current
 git merge branch-A
 ```
 
 > **Remember the rule:** `git merge branch-A` merges `branch-A` **into the branch you are on** (`branch-B`).
-
-**Expected output:**
-
-```text
-branch-B
-Auto-merging team.txt
-CONFLICT (content): Merge conflict in team.txt
-Automatic merge failed; fix conflicts and then commit the result.
-```
 
 **What happened?**
 
@@ -624,9 +485,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 
 > **Your prompt may change.** Git Bash often adds `(branch-B|MERGING)` to the prompt while a merge is unfinished.
 
-![Screenshot 17 – Merge Conflict](../assets/images/day-07/day7-17-merge-conflict-message.png)
+<img width="867" height="272" alt="image" src="https://github.com/user-attachments/assets/6d2a19c3-709a-40a8-9329-2e6baa457955" />
 
-> **Screenshot 17:** Git Bash showing the `CONFLICT (content)` message.
 
 ### Step 8.9 — Observe the conflict
 
@@ -638,24 +498,8 @@ git status
 
 **Expected output:**
 
-```text
-On branch branch-B
-You have unmerged paths.
-  (fix conflicts and run "git commit")
-  (use "git merge --abort" to abort the merge)
+<img width="990" height="418" alt="image" src="https://github.com/user-attachments/assets/635c2709-c24e-4e2b-8f77-fbfe8bd18073" />
 
-Unmerged paths:
-  (use "git add <file>..." to mark resolution)
-        both modified:   team.txt
-
-no changes added to commit (use "git add" and/or "git commit -a")
-```
-
-`both modified: team.txt` means both branches changed this file.
-
-![Screenshot 18 – Status During Conflict](../assets/images/day-07/day7-18-status-unmerged.png)
-
-> **Screenshot 18:** Git Bash showing `You have unmerged paths` and `both modified: team.txt`.
 
 Now look at the file:
 
@@ -665,21 +509,8 @@ cat team.txt
 
 **Expected output:**
 
-```text
-Team Project
-<<<<<<< HEAD
-Project Lead: Ravi
-=======
-Project Lead: Asha
->>>>>>> branch-A
-Status: Planning
-```
+<img width="1018" height="348" alt="image" src="https://github.com/user-attachments/assets/14170e1a-6d6b-4485-950e-746022bc0e12" />
 
-Git has written **both versions** into the file, with markers around them.
-
-![Screenshot 19 – Conflict Markers](../assets/images/day-07/day7-19-conflict-markers.png)
-
-> **Screenshot 19:** Git Bash showing the conflict markers inside `team.txt`.
 
 ### Understanding the conflict markers
 
@@ -704,27 +535,26 @@ Project Lead: Asha        <-- version from branch-A (incoming)
 **Aim:** Decide what the final content should be.
 
 ```bash
-notepad team.txt
+code team.txt
 ```
 
 > **Notes:**
 > - Notepad opens as a normal Windows window.
 > - If your Git Bash prompt does not return, finish by saving and closing Notepad.
-> - You can use VS Code instead: `code team.txt`.
+> - You can use Notepad instead: `notepad team.txt`.
 
 In the editor you will see the conflict section. Several outcomes are possible:
 
 | Choice | Result |
 |---|---|
-| Keep only `branch-B`'s line | `Project Lead: Ravi` |
-| Keep only `branch-A`'s line | `Project Lead: Asha` |
-| Combine both | `Project Lead: Asha and Ravi (co-leads)` |
+| Keep only `branch-B`'s line | `Project Lead: Shivani` |
+| Keep only `branch-A`'s line | `Project Lead: Vikasini` |
+| Combine both | `Project Lead: Vikasini and Shivani (co-leads)` |
 
 For this practical, we combine both.
 
-![Screenshot 20 – Open File in Editor](../assets/images/day-07/day7-20-open-in-editor.png)
+<img width="1883" height="532" alt="image" src="https://github.com/user-attachments/assets/2506d031-f59c-4132-8467-3ba1e661ec41" />
 
-> **Screenshot 20:** The editor window showing the conflict markers inside `team.txt`.
 
 ### Step 8.11 — Remove the Git conflict markers
 
@@ -734,47 +564,36 @@ Edit the file so that it contains **exactly** these three lines and nothing else
 
 ```text
 Team Project
-Project Lead: Asha and Ravi (co-leads)
+Project Lead: Vikasini and Shivani (co-leads)
 Status: Planning
 ```
 
 That means you must delete:
 
 1. The line `<<<<<<< HEAD`
-2. The line `Project Lead: Ravi`
+2. The line `Project Lead: Shivani`
 3. The line `=======`
-4. The line `Project Lead: Asha`
+4. The line `Project Lead: Vikasini`
 5. The line `>>>>>>> branch-A`
 
-…and type the new line `Project Lead: Asha and Ravi (co-leads)` in their place.
+…and type the new line `Project Lead: Vikasini and Shivani (co-leads)` in their place.
 
 Save the file (**Ctrl + S**) and close the editor. Then check it in Git Bash:
 
 ```bash
 cat team.txt
-grep -nE '^(<<<<<<<|=======|>>>>>>>)' team.txt
 ```
 
 | Command | Meaning |
 |---|---|
 | `cat team.txt` | Shows the final content |
-| `grep -nE '...' team.txt` | Searches for any leftover marker line and prints its line number |
 
-**Expected output:**
-
-```text
-Team Project
-Project Lead: Asha and Ravi (co-leads)
-Status: Planning
-```
-
-The `grep` command should print **nothing**. If it prints a line, a marker is still in the file; open the file again and remove it.
+Read the output carefully. There must be **no** line starting with `<<<<<<<`, `=======` or `>>>>>>>`. If you still see one, open the file again and remove it.
 
 > **Warning:** If you commit a file that still contains `<<<<<<<` markers, the markers become part of your project and may break your code.
 
-![Screenshot 21 – Resolved File](../assets/images/day-07/day7-21-resolved-file.png)
+<img width="820" height="273" alt="image" src="https://github.com/user-attachments/assets/a354c887-2a39-4a5b-b0bf-aec89f17bba4" />
 
-> **Screenshot 21:** Git Bash showing the clean `team.txt` and no output from `grep`.
 
 ### Step 8.12 — Stage and commit the resolution
 
@@ -794,20 +613,8 @@ git commit -m "Merge branch-A into branch-B and resolve conflict in team.txt"
 
 **Expected output:**
 
-```text
-On branch branch-B
-All conflicts fixed but you are still merging.
-  (use "git commit" to conclude merge)
+<img width="1192" height="453" alt="image" src="https://github.com/user-attachments/assets/044e9758-0799-482a-ae11-b873b65eb0d4" />
 
-Changes to be committed:
-        modified:   team.txt
-
-[branch-B f8a9b0c] Merge branch-A into branch-B and resolve conflict in team.txt
-```
-
-![Screenshot 22 – Commit the Resolution](../assets/images/day-07/day7-22-commit-resolution.png)
-
-> **Screenshot 22:** Git Bash showing `All conflicts fixed but you are still merging` and the merge commit.
 
 ### Step 8.13 — Verify the final result
 
@@ -819,23 +626,9 @@ cat team.txt
 git log --oneline --graph --decorate --all
 ```
 
-**Expected output** (the lines below the shown part will be your earlier commits; IDs will differ):
+**Expected output**
 
-```text
-On branch branch-B
-nothing to commit, working tree clean
-Team Project
-Project Lead: Asha and Ravi (co-leads)
-Status: Planning
-*   f8a9b0c (HEAD -> branch-B) Merge branch-A into branch-B and resolve conflict in team.txt
-|\
-| * c3d4e5f (branch-A) Set project lead to Asha
-* | e6f7a8b Set project lead to Ravi
-|/
-* b5c6d7e (main) Add team file
-*   d4e5f6a Merge branch 'feature-contact' into main
-...
-```
+<img width="1296" height="732" alt="image" src="https://github.com/user-attachments/assets/f09e0592-eb45-48b2-8fe9-0166c5c8f188" />
 
 **How to read it:**
 
@@ -843,16 +636,12 @@ Status: Planning
 - The two lines of work split at `Add team file` and join again at the merge commit.
 - `main` has not changed yet; it still stays at `Add team file`.
 
-![Screenshot 23 – Final Verification](../assets/images/day-07/day7-23-final-verification.png)
-
-> **Screenshot 23:** Git Bash showing a clean status, the final file content and the merge graph.
-
 ### Step 8.14 — Bring the resolved work into `main`
 
 **Aim:** Make the resolved version available on `main`.
 
 ```bash
-git switch main
+git checkout main
 git merge branch-B
 cat team.txt
 git log --oneline --graph --decorate --all
@@ -860,22 +649,10 @@ git log --oneline --graph --decorate --all
 
 **Expected output:**
 
-```text
-Switched to branch 'main'
-Updating b5c6d7e..f8a9b0c
-Fast-forward
- team.txt | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-Team Project
-Project Lead: Asha and Ravi (co-leads)
-Status: Planning
-```
+<img width="1343" height="835" alt="image" src="https://github.com/user-attachments/assets/01f7386a-5f89-49a8-bf99-252ed15a9708" />
+
 
 This is a **fast-forward** merge because `main` had not moved since `branch-B` was created. This final step also confirms that the resolution you made is now part of the main project.
-
-![Screenshot 24 – Merge into Main](../assets/images/day-07/day7-24-merge-into-main.png)
-
-> **Screenshot 24:** Git Bash showing `Fast-forward` and the resolved file on `main`.
 
 **Result:** The conflict between `branch-A` and `branch-B` was created, understood, resolved by hand, committed, and the final result was brought into `main`.
 
@@ -889,7 +666,7 @@ This is a **fast-forward** merge because `main` had not moved since `branch-B` w
 | You are not sure which files are in conflict | Run `git status` and look under **Unmerged paths** |
 | `git commit` opens a text editor | Press **Esc**, type `:wq` and press **Enter** to save the default merge message; or always use `git commit -m "..."` |
 | Markers remain after you commit | Edit the file, remove the markers, then `git add` and `git commit` again |
-| You cannot find the markers | Run `grep -n '<<<<<<<' team.txt` |
+| You cannot find the markers | Run `cat team.txt` and look for the lines starting with `<<<<<<<`, `=======` and `>>>>>>>` |
 
 > **Safe to experiment:** `git merge --abort` is your safety button. Use it whenever you want to start the conflict again.
 
@@ -904,9 +681,7 @@ This is a **fast-forward** merge because `main` had not moved since `branch-B` w
 | Fast-forward merge | Target branch has not moved; Git only moves the pointer; no merge commit |
 | Non-fast-forward merge | Both branches have new commits; Git creates a merge commit |
 | Merge commit | A commit with **two parents** that joins two histories |
-| Merge base | The most recent commit that two branches share; found with `git merge-base` |
-| `ort` strategy | Git's default three-way merge strategy (base, ours, theirs); replaced `recursive` |
-| `-X ours` / `-X theirs` | Options that auto-prefer one side on conflicts; use with care |
+| `ort` strategy | Git's default way of merging two branches that both have new commits |
 | Merge conflict | Both branches changed the same part of the same file |
 | `<<<<<<< HEAD` | Start of conflict; shows your current branch's version |
 | `=======` | Divider between the two versions |
@@ -922,8 +697,6 @@ This is a **fast-forward** merge because `main` had not moved since `branch-B` w
 | `git merge <branch>` | Merge a branch into the current branch |
 | `git merge <branch> -m "msg"` | Merge and set the merge commit message |
 | `git merge --abort` | Cancel a merge in progress |
-| `git merge-base A B` | Show the common ancestor of two commits |
-| `git merge -s ort <branch>` | Explicitly choose the `ort` strategy (it is already the default) |
 | `git branch -d <branch>` | Delete a fully merged branch |
 | `git status` | Shows `Unmerged paths` during a conflict |
 | `git add <file>` | Marks a conflicted file as resolved |
@@ -931,13 +704,11 @@ This is a **fast-forward** merge because `main` had not moved since `branch-B` w
 | `git log --oneline --graph --decorate --all` | Shows merge history as a graph |
 
 
-
----
-
-
 ## Result
 
-Both feature branches were merged into `main`, the first with a fast-forward merge and the second with a non-fast-forward merge that created a merge commit, whose two parents and merge base were inspected to explain the `ort` strategy. A merge conflict was then deliberately produced by changing the same line of `team.txt` differently on `branch-A` and `branch-B`. The conflict was observed through `git merge` and `git status`, the conflict markers were interpreted and removed manually, and the resolution was staged and committed. The final history was verified using `git log --oneline --graph --decorate --all`.
+Both feature branches were merged into `main`, the first with a fast-forward merge and the second with a non-fast-forward merge that created a merge commit (Git reported the `ort` strategy). A merge conflict was then deliberately produced by changing the same line of `team.txt` differently on `branch-A` and `branch-B`. The conflict was observed through `git merge` and `git status`, the conflict markers were interpreted and removed manually, and the resolution was staged and committed. The final history was verified using `git log --oneline --graph --decorate --all`.
 
 ---
+
+
 
