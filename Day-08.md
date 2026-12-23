@@ -2,6 +2,7 @@
 # Day-08 - Spring Boot Application Deployment on EC2 
 
 **Contents:** [Deployment overview](#1-deployment-overview) · [Prepare the EC2 instance](#2-prepare-the-ec2-instance) · [Clone and build with Maven](#3-clone-and-build-with-maven) · [Run and access the app](#4-run-and-access-the-application) 
+Task.
 
 ---
 
