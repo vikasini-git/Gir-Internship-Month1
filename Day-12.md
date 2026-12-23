@@ -36,7 +36,6 @@ On Day 11 we built a Docker image on the EC2 instance. That image exists only on
 
 Connect to the Ubuntu EC2 instance using SSH from your computer.
 
-
 # 5. Identifying the Docker Hub Username
 
 The Docker Hub **username** is part of every image name we push, so we need to know it exactly.
@@ -49,11 +48,8 @@ The Docker Hub **username** is part of every image name we push, so we need to k
 
 In this report, `username` is used as a placeholder. Replace it with your real Docker Hub username in every command.
 
-**Screenshot 2: Docker Hub dashboard showing the username**
+<img width="1910" height="752" alt="image" src="https://github.com/user-attachments/assets/5af73fe7-e4db-4ebb-89df-97fe82c92063" />
 
-![Screenshot 2: Docker Hub dashboard showing the username](images/day-12-screenshot-02.png)
-
-<!-- Add screenshot here -->
 
 # 6. Checking the Current Directory and Docker Resources
 
@@ -73,21 +69,8 @@ docker ps -a
 
 **Expected output** (yours will differ):
 
-``` text
-REPOSITORY     TAG      IMAGE ID       CREATED         SIZE
-workshopappv2  latest   3b7c1e9a4d52   2 hours ago     520MB
+<img width="1917" height="510" alt="image" src="https://github.com/user-attachments/assets/eaa7000e-268a-4c5e-acb2-988623f716b2" />
 
-CONTAINER ID   IMAGE           COMMAND                 CREATED       STATUS         PORTS                    NAMES
-a3f9c2d17b8e   workshopappv2   "java -jar workshop…"   2 hours ago   Up 2 hours     0.0.0.0:8081->8081/tcp   happy_turing
-```
-
-Note the exact **image name and tag** that you want to upload. This is the image used in the next steps.
-
-**Screenshot 3: Output of ls, docker images and docker ps -a**
-
-![Screenshot 3: Output of ls, docker images and docker ps -a](images/day-12-screenshot-03.png)
-
-<!-- Add screenshot here -->
 
 # 7. Creating a Personal Access Token
 
@@ -111,15 +94,8 @@ When you log in from the terminal, Docker Hub lets you use a **Personal Access T
 6.  Click **Generate**.
 7.  **Copy the token immediately** and store it safely. Docker Hub shows it **only once**. If you lose it, you must create a new one.
 
-> **Warning:** Treat the token like a password. Do not paste it into screenshots, GitHub, chats or source code. If a token is exposed, delete it from the same Personal access tokens page and create a new one.
->
-> The menu names can change slightly when Docker updates the website, but the path is always under **Account settings**.
+<img width="1912" height="752" alt="image" src="https://github.com/user-attachments/assets/1dda9825-f51d-43cc-9537-b4536f54d1fd" />
 
-**Screenshot 4: Personal access tokens page (do not show the token value)**
-
-![Screenshot 4: Personal access tokens page](images/day-12-screenshot-04.png)
-
-<!-- Add screenshot here. Capture the settings page only. Hide or crop the token value. -->
 
 # 8. Logging in to Docker Hub from the Terminal
 
@@ -145,21 +121,8 @@ Password:
 
 **Expected output:**
 
-``` text
-WARNING! Your credentials are stored unencrypted in '/home/ubuntu/.docker/config.json'.
-Configure a credential helper to remove this warning. See
-https://docs.docker.com/go/credential-store/
+<img width="1170" height="416" alt="image" src="https://github.com/user-attachments/assets/3bb52ad5-e8d2-4456-8a5a-b42ce48ebd8c" />
 
-Login Succeeded
-```
-
-`Login Succeeded` confirms that the login worked. The warning only tells you that Docker saves the login in a file on this instance. For this reason, run `docker logout` when you finish working on a shared or temporary machine.
-
-**Screenshot 5: Successful Docker Hub login (no token visible)**
-
-![Screenshot 5: Successful Docker Hub login](images/day-12-screenshot-05.png)
-
-<!-- Add screenshot here -->
 
 # 9. Checking Available Images
 
@@ -169,11 +132,8 @@ docker images
 
 This lists the local images again, so that we can pick the exact name of the image to upload. Note the **REPOSITORY**, **TAG** and **IMAGE ID**.
 
-**Screenshot 6: Local images before tagging**
+<img width="1342" height="283" alt="image" src="https://github.com/user-attachments/assets/2a3a5ddf-d535-421c-ab0d-6bce4553544c" />
 
-![Screenshot 6: Local images before tagging](images/day-12-screenshot-06.png)
-
-<!-- Add screenshot here -->
 
 # 10. Tagging an Image for Docker Hub
 
@@ -183,29 +143,8 @@ Before an image can be pushed, it must be **tagged** with a name in the format D
 docker tag <image_name> <username>/<repository_name>:<tag>
 ```
 
-The example used in this practical:
+<img width="1270" height="280" alt="image" src="https://github.com/user-attachments/assets/b9e6f1d1-3440-47fc-9f61-139b1ea053ac" />
 
-``` bash
-docker tag workshopappv2 username/workshopappv2:latest
-```
-
--   `docker tag`: Gives an existing image an additional name.
--   `workshopappv2`: The **source** image, the local image that already exists.
--   `username/workshopappv2:latest`: The **target** name: your Docker Hub username, the repository name and the tag.
-
-> **Use your own names.** Replace `username` with your Docker Hub username. Replace `workshopappv2` with the image name shown in your `docker images` output. For example, if you are using the image from Day 11, the source is `workshop-app:v1`:
->
-> `docker tag workshop-app:v1 username/workshopappv2:latest`
->
-> Repository names must be in **lowercase**.
-
-### Why does Docker Hub need the username/repository format?
-
-Docker uses the image name to decide **where** an image is stored.
-
--   `username/workshopappv2` tells Docker that the image belongs to the **account** `username` on Docker Hub, in a repository called `workshopappv2`.
--   If you push an image with only a simple name such as `workshopappv2`, Docker assumes it belongs to Docker's official image area. You do not have permission to write there, so the push is rejected with `requested access to the resource is denied`.
--   The username is also what keeps your images separate from the images of millions of other users.
 
 | Part | Example | Meaning |
 |---|---|---|
@@ -221,27 +160,7 @@ Docker uses the image name to decide **where** an image is stored.
 docker images
 ```
 
-**Expected output:**
-
-``` text
-REPOSITORY                TAG      IMAGE ID       CREATED       SIZE
-workshopappv2             latest   3b7c1e9a4d52   2 hours ago   520MB
-username/workshopappv2    latest   3b7c1e9a4d52   2 hours ago   520MB
-```
-
-Notice that both rows have the **same IMAGE ID**. Tagging does not make a copy of the image. It only adds a second name that points to the same image, so it uses no extra disk space.
-
-**Screenshot 7: Tagging the image with docker tag**
-
-![Screenshot 7: Tagging the image with docker tag](images/day-12-screenshot-07.png)
-
-<!-- Add screenshot here -->
-
-**Screenshot 8: docker images showing both names with the same IMAGE ID**
-
-![Screenshot 8: docker images showing both names](images/day-12-screenshot-08.png)
-
-<!-- Add screenshot here -->
+<img width="1270" height="280" alt="image" src="https://github.com/user-attachments/assets/7864e5b2-5b7b-47e2-95da-073f7dcac4f2" />
 
 # 11. Pushing the Image to Docker Hub
 
@@ -268,29 +187,25 @@ The last line, which shows the **digest**, confirms that the upload was complete
 
 > **If the repository does not exist yet:** Docker Hub creates it automatically on your first push. Check its visibility (public or private) on the website afterward. A public repository can be pulled by anyone.
 
-**Screenshot 9: Pushing the image to Docker Hub**
+<img width="1530" height="433" alt="image" src="https://github.com/user-attachments/assets/ef27eb7e-8b61-4724-932c-e759e7701d02" />
 
-![Screenshot 9: Pushing the image to Docker Hub](images/day-12-screenshot-09.png)
-
-<!-- Add screenshot here -->
 
 # 12. Verifying the Image on Docker Hub
 
 To confirm that the image reached Docker Hub:
 
 1.  Open <https://hub.docker.com> and sign in.
-2.  Go to **Repositories** (or open `https://hub.docker.com/r/<username>/workshopappv2`).
-3.  You should see the repository **`username/workshopappv2`** in the list.
+2.  Go to **Repositories**
+3.  You should see the repository **`vikasini19/workshop-app:v1  `** in the list.
 4.  Click it and open the **Tags** section.
 5.  Check that the tag **`latest`** is listed, with a recent *pushed* time and the image size.
 
 Now the image is stored online and can be downloaded from any machine with Docker.
 
-**Screenshot 10: Repository and tag visible on Docker Hub**
+<img width="1890" height="812" alt="image" src="https://github.com/user-attachments/assets/388bcfce-3923-4d40-80a2-99d011bbda9f" />
 
-![Screenshot 10: Repository and tag visible on Docker Hub](images/day-12-screenshot-10.png)
+<img width="1897" height="862" alt="image" src="https://github.com/user-attachments/assets/2df95d66-c173-45d3-a09c-d5fb25b3cd1c" />
 
-<!-- Add screenshot here -->
 
 # 13. Removing a Local Image
 
@@ -312,10 +227,8 @@ docker rmi workshopappv2
 
 **Expected output:**
 
-``` text
-Untagged: username/workshopappv2:latest
-Untagged: username/workshopappv2@sha256:9a0b1c2d3e4f...
-```
+<img width="1161" height="61" alt="image" src="https://github.com/user-attachments/assets/4f7a7562-3b8f-40c1-96c6-36af207a6468" />
+
 
 and for the last remaining name:
 
@@ -340,11 +253,6 @@ Deleted: sha256:3b7c1e9a4d52...
 
 Removing an image from the EC2 instance does **not** remove it from Docker Hub.
 
-**Screenshot 11: Removing the local image with docker rmi**
-
-![Screenshot 11: Removing the local image with docker rmi](images/day-12-screenshot-11.png)
-
-<!-- Add screenshot here -->
 
 # 14. Checking Containers and Images
 
@@ -356,19 +264,7 @@ docker ps -a
 -   `docker images`: The removed image should **no longer be listed**.
 -   `docker ps -a`: Shows any containers that still exist. Removing an image does not automatically delete containers.
 
-**Expected output** (if no other images exist):
-
-``` text
-REPOSITORY   TAG   IMAGE ID   CREATED   SIZE
-```
-
-Only the header line appears, which means that there are no local images left.
-
-**Screenshot 12: Images and containers after the removal**
-
-![Screenshot 12: Images and containers after the removal](images/day-12-screenshot-12.png)
-
-<!-- Add screenshot here -->
+<img width="1286" height="171" alt="image" src="https://github.com/user-attachments/assets/697739a1-3f42-4f83-8028-ac65311eb618" />
 
 # 15. Pulling an Image from Docker Hub
 
@@ -385,18 +281,10 @@ docker images
 
 **Expected output** (shortened):
 
-``` text
-latest: Pulling from username/workshopappv2
-5f70bf18a086: Pull complete
-a1b2c3d4e5f6: Pull complete
-...
-Digest: sha256:9a0b1c2d3e4f...
-Status: Downloaded newer image for username/workshopappv2:latest
-docker.io/username/workshopappv2:latest
+<img width="1092" height="155" alt="image" src="https://github.com/user-attachments/assets/a8f083ee-0c08-4463-b7a9-8dfe6b6b7edf" />
 
-REPOSITORY               TAG      IMAGE ID       CREATED       SIZE
-username/workshopappv2   latest   3b7c1e9a4d52   2 hours ago   520MB
-```
+<img width="1308" height="255" alt="image" src="https://github.com/user-attachments/assets/e3df7155-223e-4034-9b40-8ef25bd625ca" />
+
 
 ### What happens when you pull?
 
@@ -413,17 +301,6 @@ The image is now **downloaded to the local EC2 instance** and ready to run. Noti
 > -   If you pull while the image is still on the instance, Docker shows `Image is up to date` and downloads nothing. This is why we removed both local names in Section 13.
 > -   To test the pulled image, you can run it with: `docker run -d -p 8081:8081 username/workshopappv2:latest`.
 
-**Screenshot 13: Pulling the image from Docker Hub**
-
-![Screenshot 13: Pulling the image from Docker Hub](images/day-12-screenshot-13.png)
-
-<!-- Add screenshot here -->
-
-**Screenshot 14: Local images after the pull**
-
-![Screenshot 14: Local images after the pull](images/day-12-screenshot-14.png)
-
-<!-- Add screenshot here -->
 
 ### Logging out when finished
 
@@ -442,72 +319,6 @@ The following command is used to clean up **all** local images at once.
 ``` bash
 docker rmi $(docker images -q)
 ```
-
-> **Warning — Read before using:** This is a **destructive** command. Do not run it unless you are sure you want to remove local images. It is explained here for understanding. It is **not** required to complete this practical, and it should never be run automatically or copied blindly.
-
-### How the command works
-
-| Part | Meaning |
-|---|---|
-| `docker images -q` | Lists only the image **IDs** (`-q` means *quiet*), one per line, without the table headings |
-| `$( ... )` | **Command substitution**: Linux runs the command inside the brackets first and places its output into the outer command |
-| `docker rmi <list of IDs>` | Tries to remove every image whose ID was in that list |
-
-So the command means: *"Get the IDs of all local images and try to remove each one."*
-
-### What to expect
-
--   It **attempts** to remove all local images. It does not guarantee that all are removed.
--   It **fails for images that are being used by existing containers** (running or stopped). Docker prints an error such as `conflict: unable to delete <id> (cannot be forced) - image is being used by running container`.
--   It can also fail for an image that has **more than one name** (tag), with an error such as `image is referenced in multiple repositories`. In that case, remove the images by name, as in Section 13.
--   If the list of IDs is empty (no images), `docker rmi` shows an error because it received no arguments.
-
-### Risks
-
--   **Permanent local loss:** If an image was never pushed to Docker Hub, it is gone for good. You would have to rebuild it from the Dockerfile.
--   **Re-downloading:** Base images such as `maven` have to be downloaded again, which costs time and internet bandwidth.
--   **Surprise removals:** The command does not ask for confirmation, so you may delete images you still need.
--   **Containers keep depending on images:** Trying to remove images in use leads to errors that can be confusing.
-
-### A safer cleanup approach
-
-1.  **Look first.** See what exists:
-
-    ``` bash
-    docker ps -a
-    docker images
-    ```
-
-2.  **Decide what you no longer need.** Make sure that anything important has been pushed to Docker Hub.
-
-3.  **Stop and remove only specific containers that you do not need:**
-
-    ``` bash
-    docker stop <container_id>
-    docker rm <container_id>
-    ```
-
-4.  **Remove only specific images by name and tag:**
-
-    ``` bash
-    docker rmi <image_name>:<tag>
-    ```
-
-5.  **Optionally remove unused "dangling" images** (untagged leftovers from builds). Docker shows what it will do and asks for confirmation before deleting:
-
-    ``` bash
-    docker image prune
-    ```
-
-    Answer `y` only after reading the prompt.
-
-> **Never add `-f` (force) automatically.** Forcing removal can delete images that other containers still need.
-
-**Screenshot 15 (optional): Reviewing containers and images before any cleanup**
-
-![Screenshot 15: Reviewing containers and images before cleanup](images/day-12-screenshot-15.png)
-
-<!-- Add screenshot here (optional) -->
 
 # 17. Command Summary
 
