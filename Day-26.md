@@ -1,4 +1,4 @@
-# Day 26 – Nexus Repository Manager Setup and Maven Artifact Deployment
+# Day 26 – Nexus 
 
 > **Internship:** DevSecOps Internship – GIR Technologies  
 > **Day:** 26  
