@@ -43,26 +43,6 @@ Gitleaks helps identify such exposures by applying detection rules and reporting
 
 ---
 
-## 2. Gitleaks Command Reference
-
-The following commands are useful when performing secret detection and remediation.
-
-| Command | Description |
-|---|---|
-| `gitleaks version` | Displays the installed Gitleaks version. |
-| `gitleaks dir .` | Scans the current directory and its files. |
-| `gitleaks dir -v --redact .` | Performs a detailed file scan while redacting detected secret values. |
-| `gitleaks git .` | Scans the Git history of the repository. |
-| `gitleaks git -v --redact .` | Scans Git history and displays detailed, redacted findings. |
-| `gitleaks git --pre-commit --staged --redact -v` | Scans staged changes before a commit. |
-| `gitleaks git --redact --report-format json --report-path gitleaks-report.json .` | Saves Git-history findings in JSON format. |
-| `gitleaks git --redact --report-format sarif --report-path gitleaks.sarif .` | Saves findings in SARIF format. |
-| `cat .gitleaksignore` | Displays fingerprints excluded from subsequent scans. |
-| `git status` | Displays the current repository and staging status. |
-| `git log --oneline -5` | Displays the latest five commits. |
-
-> **Note:** Use `--redact` when displaying or saving scan output that may be shared. Gitleaks options can vary by release; check `gitleaks --help` and `gitleaks git --help` for the installed version.
-
 ---
 
 ## 3. Practical Implementation
@@ -88,12 +68,7 @@ chmod 400 <your-key-file.pem>
 ```bash
 ssh -i <your-key-file.pem> ubuntu@<EC2-PUBLIC-IP>
 ```
-
-
-
-**Screenshot 1 — SSH connection to the Ubuntu EC2 instance**
-
-> [Insert Screenshot 1 here]
+<img width="922" height="981" alt="image" src="https://github.com/user-attachments/assets/41f5f31d-7e4b-4cf7-beed-36bd1fca9372" />
 
 ---
 
@@ -124,6 +99,7 @@ tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
 ```bash
 sudo install -m 755 gitleaks /usr/local/bin/gitleaks
 ```
+<img width="1235" height="144" alt="image" src="https://github.com/user-attachments/assets/5b207430-0b06-4675-a08f-d21e6cb737db" />
 
 **B5.** Install `jq`.
 
@@ -131,6 +107,7 @@ sudo install -m 755 gitleaks /usr/local/bin/gitleaks
 sudo apt update
 sudo apt install -y jq
 ```
+<img width="1160" height="635" alt="image" src="https://github.com/user-attachments/assets/eca167c8-eb31-4914-9f66-1c57e4588062" />
 
 **B6.** Verify the installation.
 
@@ -138,10 +115,7 @@ sudo apt install -y jq
 gitleaks version
 jq --version
 ```
-
-**Screenshot 2 — Gitleaks and jq installation and version verification**
-
-> [Insert Screenshot 2 here]
+<img width="767" height="133" alt="image" src="https://github.com/user-attachments/assets/02a991b9-9050-416b-bf81-a28a480b7a84" />
 
 ---
 
@@ -166,472 +140,164 @@ git clone <HACKATHON_APP_REPOSITORY_URL>
 ```bash
 cd hackathon-app
 ```
+<img width="1060" height="328" alt="image" src="https://github.com/user-attachments/assets/88f2f536-5f47-4a2f-b8c6-9bd91dc3caf1" />
 
-**C4.** Verify the repository location and contents.
+---
+
+### Part D — Perform the Initial Gitleaks Scan
+
+The initial scan was performed to identify sensitive information present in the repository. Gitleaks was executed from inside the `hackathon-app` directory.
+
+**D1.** Confirm that the terminal is in the repository's root directory.
 
 ```bash
 pwd
-ls -la
 ```
 
-**C5.** Check the configured remote repository.
+**D2.** Run the initial Gitleaks detection command.
 
 ```bash
-git remote -v
+gitleaks detect --source . --verbose
 ```
 
-**C6.** Check the current branch and working-tree status.
+This command scans the specified source directory and displays detailed information about detected secrets.
 
-```bash
-git branch
-git status
-```
+**D3.** Examine the scan output.
 
-**Screenshot 3 — Cloning the hackathon-app repository and verifying its contents**
-
-> [Insert Screenshot 3 here]
-
----
-
-### Part D — Scan the Current Files
-
-The first scan was performed on the current files present in the repository. This helps identify sensitive values that are currently available in the working directory.
-
-**D1.** If the repository is a Maven project and contains generated build output, clean it before scanning.
-
-```bash
-mvn -q clean
-```
-
-> If Maven is not installed or the project does not use Maven, skip this command. The purpose is to remove generated build output before scanning.
-
-**D2.** Run Gitleaks against the current directory.
-
-```bash
-gitleaks dir -v --redact .
-```
-
-**D3.** Review the reported findings. Important fields include:
+The output may contain details such as:
 
 | Field | Description |
 |---|---|
-| `Finding` | A redacted representation of the detected line or value |
-| `RuleID` | The detection rule that matched the content |
-| `Entropy` | A measure of the randomness of the detected string, when reported |
-| `File` | The file in which the finding was identified |
-| `Line` | The line number associated with the finding |
-| `Fingerprint` | A unique identifier for the finding |
+| Finding | A description or redacted representation of the detected content |
+| Secret | The detected sensitive value; avoid copying it into reports or shared logs |
+| RuleID | The detection rule that matched the content |
+| File | The path of the affected file |
+| Line | The line number where the finding was identified |
+| Fingerprint | A unique identifier associated with the finding |
 
-**D4.** Check the command's exit status immediately after the scan.
+**D4.** Record the affected file paths and line numbers.
 
-```bash
-echo $?
-```
+During this scan, **five secret findings** were identified. Each finding was traced to its corresponding file for manual inspection and remediation.
 
-An exit code of `1` normally indicates that findings were detected. An exit code of `0` indicates that no findings were detected, subject to the command's configured exit-code behaviour.
+> **Security precaution:** Do not copy actual secret values or private-key contents into screenshots, reports, chat messages, or other shared documents. Use redacted output when possible.
 
-**Screenshot 4 — Gitleaks scan of the current hackathon-app files**
+<img width="1410" height="717" alt="image" src="https://github.com/user-attachments/assets/fca9adfb-ad62-4bc6-8f7f-023bbe2171f6" />
+<img width="795" height="180" alt="image" src="https://github.com/user-attachments/assets/d1050f5b-f565-4c4f-926d-31b6c887a06c" />
 
-> [Insert Screenshot 4 here]
 
 ---
 
-### Part E — Scan the Git Commit History
+### Part E — Inspect and Remove the Five Detected Secrets
 
-Scanning the current files alone is insufficient because a secret may have been committed previously and removed later. Therefore, the repository history was also checked.
+After identifying the five findings, each affected file was opened using the `nano` text editor. The file path and line number reported by Gitleaks were used to locate the sensitive content.
 
-**E1.** Run a detailed scan of the Git history.
+The same procedure was followed for all five affected files.
 
-```bash
-gitleaks git -v --redact .
-```
+#### E1. Open the first affected file
 
-**E2.** Review the findings. Historical findings may include information about the commit, author, date, affected file, rule ID, and fingerprint.
-
-**E3.** If findings are reported, record the affected file paths and fingerprints. Do not copy actual secret values into the report.
-
-**Screenshot 5 — Gitleaks scan of the hackathon-app Git history**
-
-> [Insert Screenshot 5 here]
-
----
-
-### Part F — Remediate the Detected Secrets
-
-The findings from the scan must be examined and handled according to the type of sensitive information detected.
-
-**F1. Identify the affected files.**
-
-Use the file path and line number from the Gitleaks output. The following commands can help inspect relevant files without displaying the entire repository.
+Use the file path reported in the first Gitleaks finding.
 
 ```bash
-git status
+nano <path-to-first-affected-file>
 ```
+<img width="1551" height="52" alt="Screenshot 2026-12-29 212222" src="https://github.com/user-attachments/assets/b4acc37a-5510-4719-a919-755fa90ba9aa" />
+
+Locate the reported line containing the exposed secret or private key.
+
+- Inspect the sensitive entry carefully.
+- Remove the hard-coded secret or private-key content.
+- If the application requires the value at runtime, replace it with a suitable environment-variable reference or secure configuration mechanism.
+- Save the changes and exit the editor.
+
+For `nano`:
+
+- `Ctrl + O` — Save the file.
+- Press `Enter` — Confirm the filename.
+- `Ctrl + X` — Exit the editor.
+<img width="1597" height="852" alt="image" src="https://github.com/user-attachments/assets/14f2d69d-eef2-47e6-b75f-e7ee0bc2f437" />
+<img width="1601" height="992" alt="image" src="https://github.com/user-attachments/assets/35583eea-0921-47b5-b762-15106a100243" />
+
+
+#### E2. Open the second affected file
+
+Open the second file identified in the Gitleaks output.
 
 ```bash
-grep -RniE 'password|secret|token|api[_-]?key|private[_-]?key' . \
-  --exclude-dir=.git \
-  --exclude-dir=target
+nano <path-to-second-affected-file>
 ```
+<img width="1582" height="855" alt="image" src="https://github.com/user-attachments/assets/96767b7e-7c7c-4edf-b08d-b2c3ee4f517a" />
+Locate the reported secret or private key, remove the exposed value, and save the changes.
+<img width="1617" height="862" alt="image" src="https://github.com/user-attachments/assets/75e1f171-d7c6-448d-a88b-54325de5536f" />
 
-> This search is an additional inspection aid. It may return ordinary configuration names or false positives and does not replace Gitleaks.
 
-**F2. Open the affected file for editing.**
+#### E3. Open the third affected file
+
+Open the third affected file using its reported path.
 
 ```bash
-nano <path-to-affected-file>
+nano <path-to-third-affected-file>
 ```
 
-Remove the hard-coded credential and configure the application to read the value from an environment variable or an appropriate secret-management service.
+Inspect the relevant line and remove or securely replace the sensitive value. Save the updated file.
 
-For example, a configuration entry can use an environment-variable placeholder:
+<img width="1545" height="842" alt="image" src="https://github.com/user-attachments/assets/34c7ccfd-ba8a-4cb5-bf86-1fcba88263ec" />
 
-```properties
-application.api-key=${APPLICATION_API_KEY:}
-```
+#### E4. Open the fourth affected file
 
-The property name above is an example. Use the actual configuration key required by the application.
-
-**F3.** If a real credential was exposed, revoke or rotate it through the relevant provider before considering the remediation complete.
-
-**F4.** Save the changes and verify the affected file.
+Open the fourth file identified by Gitleaks.
 
 ```bash
-git diff
+nano <path-to-fourth-affected-file>
 ```
+<img width="1430" height="785" alt="Screenshot 2026-12-29 213029" src="https://github.com/user-attachments/assets/1d9297b1-b53d-44df-8049-8db189e1984b" />
 
-**F5.** Run the current-files scan again.
+Locate the detected secret or private-key content and remove it. Save the file after making the correction.
+<img width="1050" height="478" alt="Screenshot 2026-12-29 213137" src="https://github.com/user-attachments/assets/759d9ec6-e13c-45db-baef-d7cc4660927b" />
+
+
+#### E5. Open the fifth affected file
+
+Open the fifth affected file.
 
 ```bash
-gitleaks dir -v --redact .
+nano <path-to-fifth-affected-file>
 ```
+<img width="1190" height="605" alt="Screenshot 2026-12-29 213224" src="https://github.com/user-attachments/assets/996fcf6c-ced7-404c-8f67-99858e7d2503" />
 
-The objective is to confirm that the current working files no longer contain the remediated secrets.
+Inspect the finding, remove the exposed sensitive value, and save the changes.
 
-**F6.** If applicable, run the project's tests or build to ensure that the configuration changes have not broken the application.
+<img width="1270" height="620" alt="image" src="https://github.com/user-attachments/assets/3c501453-bfef-496f-bc72-7b93a83a1c55" />
 
-For a Maven project:
+<img width="1617" height="140" alt="Screenshot 2026-12-29 213308" src="https://github.com/user-attachments/assets/6f049f3b-0078-40d9-ae31-a0c1fe0ad3ba" />
+
+
+### Part F — Perform the Final Gitleaks Directory Scan
+
+After removing or securely replacing the five detected secrets, a final scan was performed to verify the current files in the repository.
+
+**F1.** Confirm that the terminal is still inside the `hackathon-app` directory.
 
 ```bash
-mvn -B test
+cd ~/hackathon-app
 ```
+If the repository is located elsewhere, use its actual path.
 
-**Screenshot 6 — Updating the affected configuration and reviewing the changes**
-
-> [Insert Screenshot 6 here]
-
-**Screenshot 7 — Re-scanning the current files after remediation**
-
-> [Insert Screenshot 7 here]
-
----
-
-### Part G — Review and Handle Historical Findings
-
-Even after the current files are clean, Gitleaks may continue to report secrets from earlier commits. This occurs because Git preserves committed content in repository history.
-
-Historical findings must not be ignored without investigation. Confirm that each exposed credential has been revoked or rotated before deciding how to handle the finding.
-
-**G1.** Generate a JSON report of the historical findings.
+**F2.** Run the final directory scan.
 
 ```bash
-gitleaks git --redact --report-format json --report-path gitleaks-report.json .
+gitleaks dir . --redact --verbose
 ```
+This command scans the current directory and displays detailed findings while redacting detected secret values.
 
-**G2.** Display a summary of the rule, file, and abbreviated commit ID.
+**F3.** Examine the scan result.
 
-```bash
-jq -r '.[] | "\(.RuleID)  \(.File)  \(.Commit[0:7])"' gitleaks-report.json
+The expected result after successful remediation is:
+
+```text
+no leaks found
 ```
+<img width="942" height="272" alt="image" src="https://github.com/user-attachments/assets/d5f6f31b-1475-45d0-9d9e-91865a954d7f" />
 
-**G3.** Extract the fingerprints into `.gitleaksignore` only for findings that have been reviewed and accepted after remediation.
+The scan should report **zero detected secrets** in the current directory.
 
-```bash
-jq -r '.[].Fingerprint' gitleaks-report.json > .gitleaksignore
-```
 
-> **Important:** Do not automatically ignore every finding. Review each one first. `.gitleaksignore` should contain only fingerprints for findings that have been investigated and accepted, such as credentials that have been revoked or rotated. If the report is empty, inspect it before attempting to extract fingerprints.
-
-**G4.** Display the ignore file.
-
-```bash
-cat .gitleaksignore
-```
-
-**G5.** Scan the Git history again.
-
-```bash
-gitleaks git -v --redact .
-```
-
-The scan should no longer report the specifically accepted fingerprints. Any new or different findings must be investigated separately.
-
-**G6.** Add the ignore file to Git.
-
-```bash
-git add .gitleaksignore
-```
-
-**G7.** Commit the reviewed ignore entries.
-
-```bash
-git commit -m "Document reviewed historical secret findings"
-```
-
-> **Alternative:** If a secret must be removed from the repository's history, history rewriting tools such as `git filter-repo` may be considered. This operation can affect every developer working with the repository and does not replace credential rotation.
-
-**Screenshot 8 — Generating the JSON report and reviewing fingerprints**
-
-> [Insert Screenshot 8 here]
-
-**Screenshot 9 — Re-scanning Git history after handling accepted findings**
-
-> [Insert Screenshot 9 here]
-
----
-
-### Part H — Configure a Pre-Commit Hook
-
-A Git pre-commit hook is a script that executes automatically before Git creates a commit. Gitleaks can be used in this hook to scan staged changes and prevent a commit when a secret is detected.
-
-**H1.** Create the pre-commit hook in the repository.
-
-```bash
-printf '#!/bin/sh\ngitleaks git --pre-commit --staged --redact -v\n' > .git/hooks/pre-commit
-```
-
-**H2.** Make the hook executable.
-
-```bash
-chmod +x .git/hooks/pre-commit
-```
-
-**H3.** Verify the hook contents.
-
-```bash
-cat .git/hooks/pre-commit
-```
-
-Expected contents:
-
-```bash
-#!/bin/sh
-gitleaks git --pre-commit --staged --redact -v
-```
-
-**H4.** Test the hook using a randomly generated dummy token. This is a test value, not a real credential.
-
-```bash
-echo "token=ghp_$(head -c 400 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 36)" > leak-test.txt
-```
-
-**H5.** Stage the test file.
-
-```bash
-git add leak-test.txt
-```
-
-**H6.** Attempt to commit the file.
-
-```bash
-git commit -m "test secret detection hook"
-```
-
-If the hook detects the dummy token, the commit should be blocked.
-
-**H7.** Confirm that the test commit was not created.
-
-```bash
-git log --oneline -1
-```
-
-**H8.** Remove the staged test file and its working copy.
-
-```bash
-git restore --staged leak-test.txt
-rm leak-test.txt
-```
-
-**H9.** Verify that the working tree is clean.
-
-```bash
-git status
-```
-
-> **Note:** A hook stored inside `.git/hooks` is local to the current clone and is not pushed to GitHub. Each developer must configure it locally, or the team can use a shared hook-management approach. A CI/CD Gitleaks check should also be used because local hooks can be bypassed.
-
-**Screenshot 10 — Creating and enabling the Gitleaks pre-commit hook**
-
-> [Insert Screenshot 10 here]
-
-**Screenshot 11 — Testing the hook and confirming that the test commit is blocked**
-
-> [Insert Screenshot 11 here]
-
----
-
-### Part I — Commit and Push the Remediation
-
-After reviewing the changes and completing the required scans, the remediation updates can be committed and pushed to the remote repository.
-
-**I1.** Review the working-tree changes.
-
-```bash
-git status
-git diff
-```
-
-**I2.** Stage the relevant remediation files. Add only the files that were intentionally changed.
-
-```bash
-git add <updated-file-path>
-git add .gitleaksignore
-```
-
-> If `.gitleaksignore` was not required, omit that command. Do not add `gitleaks-report.json` unless there is a specific approved reason to store the report in the repository.
-
-**I3.** Commit the changes.
-
-```bash
-git commit -m "Remediate exposed secrets and add Gitleaks ignore rules"
-```
-
-**I4.** Push the commit to the configured remote branch.
-
-```bash
-git push origin <branch-name>
-```
-
-**I5.** Verify the final repository status.
-
-```bash
-git status
-git log --oneline -5
-```
-
-**Screenshot 12 — Committing and pushing the Gitleaks remediation changes**
-
-> [Insert Screenshot 12 here]
-
----
-
-## 4. Additional Useful Commands
-
-The following commands can be used during troubleshooting and further analysis.
-
-| Command | Purpose |
-|---|---|
-| `gitleaks --help` | Displays general command help. |
-| `gitleaks dir --help` | Displays options for directory scanning. |
-| `gitleaks git --help` | Displays options for Git-history scanning. |
-| `git remote -v` | Displays the repository's remote URLs. |
-| `git branch --show-current` | Displays the current branch name. |
-| `git diff --staged` | Displays changes staged for the next commit. |
-| `git restore --staged <file>` | Removes a file from the staging area without deleting it. |
-| `git log --oneline --all` | Displays the repository commit history. |
-| `jq 'length' gitleaks-report.json` | Displays the number of findings in a JSON array report. |
-| `cat .gitleaksignore` | Displays accepted finding fingerprints. |
-
----
-
-## 5. Common Errors and Troubleshooting
-
-| Error / Observation | Possible reason | Recommended action |
-|---|---|---|
-| `gitleaks: command not found` | Gitleaks is not installed or is not in the system path. | Repeat the installation steps and check `which gitleaks`. |
-| `Permission denied` while connecting to EC2 | Incorrect private-key permissions or SSH configuration. | Apply `chmod 400` to the key and verify the username and instance address. |
-| `fatal: repository not found` | Incorrect repository URL or insufficient repository access. | Verify the clone URL and GitHub permissions. |
-| `gitleaks dir` reports findings | Sensitive-looking values exist in the current files. | Inspect each finding and remediate it; do not blindly ignore it. |
-| `gitleaks git` reports findings after file remediation | Earlier commits still contain the sensitive values. | Rotate exposed credentials and review the historical findings. |
-| `jq` reports a parsing error | The report may be empty, invalid, or not in the expected format. | Inspect the report with `cat gitleaks-report.json` and rerun the report command if needed. |
-| Pre-commit hook does not execute | The hook may not be executable or may be in the wrong repository. | Verify `.git/hooks/pre-commit` and run `chmod +x .git/hooks/pre-commit`. |
-| `mvn: command not found` | Maven is not installed or the project does not use Maven. | Skip the Maven clean/test commands if they are not applicable, or install Maven if required by the project. |
-| Push is rejected | Remote branch has changes or the user lacks permission. | Fetch and reconcile remote changes, then push again. |
-
----
-
-## 6. Security Summary
-
-| Security layer | Control | Purpose |
-|---|---|---|
-| Developer workstation | Pre-commit hook | Detects secrets in staged changes before a commit is created. |
-| Repository review | Gitleaks directory and history scans | Identifies secrets in current files and previous commits. |
-| CI/CD pipeline | Automated Gitleaks scan | Detects secrets that may bypass local checks. |
-| Credential management | Environment variables and secret managers | Keeps sensitive values outside source code. |
-| Incident response | Revoke, rotate, remediate, and review | Reduces the impact of an exposed credential. |
-
----
-
-## 7. Practice Tasks
-
-1. Generate a SARIF report using the following command:
-
-   ```bash
-   gitleaks git --redact --report-format sarif --report-path gitleaks.sarif .
-   ```
-
-2. Inspect the repository's `.gitignore` file and ensure that generated scan reports are not accidentally committed.
-
-3. Review the Gitleaks documentation and identify additional command-line options that can be used in automated security checks.
-
-4. Consider how a Gitleaks scan can be added as a dedicated stage in a Jenkins pipeline.
-
----
-
-## 8. Conclusion
-
-In this activity, Gitleaks was used to examine the `hackathon-app` repository for hard-coded secrets in its current files and Git commit history. The findings were reviewed and the appropriate remediation process was followed. The activity also demonstrated how JSON reports and fingerprint-based ignore rules can be used to document reviewed historical findings.
-
-Finally, a Git pre-commit hook was configured and tested to detect sensitive values in staged changes before a commit is created. These practices help strengthen the security of the source-code repository and support the integration of secret detection into a DevSecOps workflow.
-
----
-
-## 9. Interview Questions
-
-<details>
-<summary><b>1. What is Gitleaks?</b></summary>
-
-Gitleaks is an open-source secret-scanning tool that detects hard-coded credentials, API keys, tokens, passwords, and other sensitive information in files and Git repositories.
-</details>
-
-<details>
-<summary><b>2. What is the difference between a directory scan and a Git-history scan?</b></summary>
-
-A directory scan examines the files currently present in the working directory. A Git-history scan examines changes recorded in previous commits and can identify secrets that were later removed from the current files.
-</details>
-
-<details>
-<summary><b>3. Why is deleting a secret from a file not sufficient?</b></summary>
-
-The secret may still exist in earlier Git commits or copies of the repository. The exposed credential must be revoked or rotated, and the historical exposure must be reviewed.
-</details>
-
-<details>
-<summary><b>4. What is a Gitleaks fingerprint?</b></summary>
-
-A fingerprint is a unique identifier associated with a detected finding. It can be used in `.gitleaksignore` to exclude a specific reviewed finding from future scans.
-</details>
-
-<details>
-<summary><b>5. What is the purpose of the `--redact` option?</b></summary>
-
-The `--redact` option masks detected secret values in scan output, reducing the risk of exposing them again in terminal logs or shared reports.
-</details>
-
-<details>
-<summary><b>6. What is a pre-commit hook?</b></summary>
-
-A pre-commit hook is a script that runs before Git creates a commit. It can perform security checks and reject the commit if a staged change contains a detected secret.
-</details>
-
-<details>
-<summary><b>7. Why are both pre-commit hooks and CI/CD scans useful?</b></summary>
-
-Pre-commit hooks provide immediate feedback on a developer's machine. CI/CD scans provide an additional centrally managed security check for changes that bypass local hooks.
-</details>
-
-<details>
-<summary><b>8. What should be done first when a real credential is exposed?</b></summary>
-
-The credential should be revoked or rotated at the relevant service provider immediately. It should then be removed from the source code and replaced with secure runtime configuration.
-</details>
